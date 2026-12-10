@@ -24,7 +24,7 @@ Uma avaliação por curso, correção no servidor por funções SQL atômicas, g
 Núcleo neutro de gateway (pedidos, webhooks idempotentes, reembolso total, matrículas, liberação administrativa) e adaptador do Banco Inter só PIX (sem uso: a API não atende MEI). Doc: [`PAYMENTS.md`](PAYMENTS.md).
 
 ### Etapa 8b: adaptador do Mercado Pago (2026-12-10)
-Adaptador de PIX do Mercado Pago (cobrança, consulta, cancelamento, reembolso total, webhook com assinatura HMAC), registrado antes do Inter. Limite: **nunca foi executado contra o Mercado Pago**; precisa da validação com credenciais de teste descrita em [`PAYMENTS.md`](PAYMENTS.md). Sem cartão (exige o formulário seguro do Mercado Pago no site) e sem boleto.
+Adaptador de PIX do Mercado Pago pela API Orders (cobrança, consulta, cancelamento, reembolso total, webhook com assinatura HMAC), registrado antes do Inter. Limite: **nunca foi executado contra o Mercado Pago**; precisa da validação com credenciais de teste descrita em [`PAYMENTS.md`](PAYMENTS.md). Sem cartão (exige o formulário seguro do Mercado Pago no site) e sem boleto.
 
 ## Etapa 9: certificados
 Emissão atômica em SQL, PDF com QR Code gerado no backend, validação pública, revogação. Doc: [`CERTIFICATES.md`](CERTIFICATES.md). Limite: sem textos oficiais, assinatura nem carimbo da empresa (não inventados).

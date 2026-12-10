@@ -111,7 +111,7 @@ Regras completas em [`EXAMS.md`](EXAMS.md). Rotas de administração exigem `ADM
 
 ### Pedidos, pagamentos e matrículas (Fase 8)
 
-Sem gateway configurado, gerar pagamento responde 503 e o webhook 404. Com o Mercado Pago configurado (`MERCADOPAGO_*`), só `PIX` é atendido (`BOLETO` e `CREDIT_CARD` respondem 503); o webhook é `POST /api/v1/webhooks/payments/mercado_pago`, autenticado pela assinatura `x-signature`. O adaptador do Inter existe, mas está sem uso. Veja [`PAYMENTS.md`](PAYMENTS.md).
+Sem gateway configurado, gerar pagamento responde 503 e o webhook 404. Com o Mercado Pago configurado (`MERCADOPAGO_*`), só `PIX` é atendido (`BOLETO` e `CREDIT_CARD` respondem 503); o webhook é `POST /api/v1/webhooks/payments/mercado_pago`, autenticado pela assinatura `x-signature` (API Orders do Mercado Pago). O adaptador do Inter existe, mas está sem uso. Veja [`PAYMENTS.md`](PAYMENTS.md).
 
 | Rota | Quem | O que faz |
 |---|---|---|

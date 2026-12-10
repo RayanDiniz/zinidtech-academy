@@ -6,7 +6,6 @@ export function createMercadoPagoFromConfig(c: NonNullable<Config['mercadoPago']
   return createMercadoPagoGateway({
     accessToken: c.accessToken,
     webhookSecret: c.webhookSecret,
-    notificationBaseUrl: c.notificationBaseUrl ?? undefined,
     transport: createFetchTransport(),
   });
 }
