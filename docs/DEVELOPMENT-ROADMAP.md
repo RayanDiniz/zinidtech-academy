@@ -1,0 +1,24 @@
+# Roadmap da Academy
+
+Cada etapa só começa após autorização explícita. O detalhe do que cada uma entregou está em [`ETAPAS.md`](ETAPAS.md).
+
+| Etapa | Entrega | Status |
+|---|---|---|
+| 1 | Arquitetura e estrutura | Concluída |
+| 2 | Identidade visual | Concluída |
+| 4 | Backend e banco de dados | Em parte: banco e núcleo testados; Express, Prisma Client, SMTP e Docker não executados |
+| 5 | Autenticação e usuários | Em parte: Argon2 real, repositórios Prisma, Express e SMTP não executados |
+| 6 | Cursos e progresso | Em parte: sem vídeo nem arquivos |
+| 7 | Avaliações | Em parte: repositório Prisma e Express não executados |
+| 8 | Pagamentos e matrículas | Em parte: Inter PIX nunca executado contra o Inter; sem boleto nem cartão |
+| 9 | Certificados | Em parte: sem textos oficiais, assinatura nem carimbo |
+| 10 | Frontend da Academy | Em parte: sem vídeo e anexos; só Chrome; não testada contra a API real |
+| 11 | Painel administrativo | Em parte: repositórios Prisma do painel e Express não executados |
+| Separação + suporte | Repositório próprio, API e banco só da Academy, suporte ao aluno | Concluída; repositório Prisma do suporte e Express não executados |
+| 12 | Segurança, testes e implantação | Pendente |
+
+(A etapa 3, site institucional, pertence ao repositório `zinidtech`.)
+
+## Convenção de commits
+
+`feat(academy)`, `feat(auth)`, `feat(courses)`, `feat(payments)`, `feat(certificates)`, `feat(support)`, além de `docs`, `chore`, `fix` e `test`.

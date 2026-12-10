@@ -1,0 +1,37 @@
+# Dependências
+node_modules/
+
+# Builds
+dist/
+dist-test/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Segredos e ambiente (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dados locais de Docker
+.docker-data/
+postgres-data/
+
+# Uploads locais (arquivos de alunos, certificados gerados, etc.)
+storage/
+uploads/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Saída temporária dos testes de build
+dist-test-*/

@@ -1,0 +1,714 @@
+// ZinidTech: schema Prisma (Fase 4).
+//
+// A fonte de verdade do banco são as migrações SQL em prisma/migrations. Este arquivo descreve
+// tabelas, colunas e relações para o Prisma Client. Regras que o Prisma não expressa (CHECK,
+// índices parciais, FKs compostas, gatilhos) ficam só na migração SQL.
+//
+// ATENÇÃO: este schema NÃO foi validado com a CLI do Prisma (indisponível no ambiente de
+// desenvolvimento da Fase 4). A paridade com o banco é conferida por teste próprio
+// (test/db/schema-parity.test.ts). Rode `npx prisma validate` e `npx prisma migrate diff` localmente.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  DELETED
+
+  @@map("user_status")
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+
+  @@map("publish_status")
+}
+
+enum CourseStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+
+  @@map("course_status")
+}
+
+enum CourseLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+
+  @@map("course_level")
+}
+
+enum AccessType {
+  LIFETIME
+  TEMPORARY
+
+  @@map("access_type")
+}
+
+enum LessonType {
+  VIDEO
+  TEXT
+  FILE
+
+  @@map("lesson_type")
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  SUSPENDED
+  EXPIRED
+  CANCELLED
+
+  @@map("enrollment_status")
+}
+
+enum EnrollmentSource {
+  PAYMENT
+  ADMIN
+
+  @@map("enrollment_source")
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  EXPIRED
+
+  @@map("attempt_status")
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+  REFUNDED
+  EXPIRED
+
+  @@map("order_status")
+}
+
+enum PaymentProvider {
+  ASAAS
+  MERCADO_PAGO
+  INTER
+
+  @@map("payment_provider")
+}
+
+enum PaymentMethod {
+  PIX
+  CREDIT_CARD
+  BOLETO
+
+  @@map("payment_method")
+}
+
+enum PaymentStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  REFUNDED
+  CANCELLED
+
+  @@map("payment_status")
+}
+
+enum WebhookStatus {
+  RECEIVED
+  PROCESSED
+  IGNORED
+  FAILED
+
+  @@map("webhook_status")
+}
+
+enum CertificateStatus {
+  ISSUED
+  REVOKED
+
+  @@map("certificate_status")
+}
+
+enum CertificateEventType {
+  ISSUED
+  REVOKED
+  REISSUED
+  VERIFIED
+
+  @@map("certificate_event_type")
+}
+
+enum AuthTokenType {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+
+  @@map("auth_token_type")
+}
+
+enum SupportCategory {
+  PRE_SALE
+  PAYMENT_ACCESS
+  CERTIFICATE
+  PRIVACY
+  OTHER
+
+  @@map("support_category")
+}
+
+enum SupportStatus {
+  OPEN
+  ANSWERED
+  CLOSED
+
+  @@map("support_status")
+}
+
+// --- Identidade e acesso ---------------------------------------------------
+
+model Role {
+  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code        String           @unique
+  name        String
+  description String?
+  users       User[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code        String           @unique
+  description String?
+  roles       RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String     @map("role_id") @db.Uuid
+  permissionId String     @map("permission_id") @db.Uuid
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+model User {
+  id              String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  roleId          String       @map("role_id") @db.Uuid
+  name            String
+  email           String       @unique
+  // Índice cego (HMAC-SHA256 do CPF). O número em si nunca é gravado em texto puro.
+  cpfHash         String?      @unique @map("cpf_hash")
+  cpfEncrypted    String?      @map("cpf_encrypted")
+  phone           String?
+  passwordHash    String?      @map("password_hash")
+  status          UserStatus   @default(PENDING)
+  emailVerifiedAt DateTime?    @map("email_verified_at") @db.Timestamptz(6)
+  lastLoginAt     DateTime?    @map("last_login_at") @db.Timestamptz(6)
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt       DateTime?    @map("deleted_at") @db.Timestamptz(6)
+  failedLoginCount Int         @default(0) @map("failed_login_count")
+  lockedUntil     DateTime?    @map("locked_until") @db.Timestamptz(6)
+  passwordChangedAt DateTime?  @map("password_changed_at") @db.Timestamptz(6)
+  privacyConsentAt DateTime?   @map("privacy_consent_at") @db.Timestamptz(6)
+  privacyPolicyVersion String? @map("privacy_policy_version")
+  authTokens      AuthToken[]
+  role            Role         @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  sessions        UserSession[]
+  instructor      Instructor?
+  enrollments     Enrollment[] @relation("EnrollmentUser")
+  grantedEnrollments Enrollment[] @relation("EnrollmentGrantedBy")
+  orders          Order[]
+  certificates    Certificate[]
+  certificateEvents CertificateEvent[]
+  supportTickets  SupportTicket[]
+  supportMessages SupportMessage[] @relation("SupportMessageAuthor")
+
+  @@index([roleId])
+  @@index([status])
+  @@map("users")
+}
+
+model UserSession {
+  id               String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId           String        @map("user_id") @db.Uuid
+  refreshTokenHash String        @unique @map("refresh_token_hash")
+  familyId         String        @default(dbgenerated("gen_random_uuid()")) @map("family_id") @db.Uuid
+  userAgent        String?       @map("user_agent")
+  ipAddress        String?       @map("ip_address") @db.Inet
+  createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  expiresAt        DateTime      @map("expires_at") @db.Timestamptz(6)
+  revokedAt        DateTime?     @map("revoked_at") @db.Timestamptz(6)
+  replacedById     String?       @map("replaced_by_id") @db.Uuid
+  lastUsedAt       DateTime?     @map("last_used_at") @db.Timestamptz(6)
+  revokedReason    String?       @map("revoked_reason")
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  replacedBy       UserSession?  @relation("SessionReplacement", fields: [replacedById], references: [id], onDelete: SetNull)
+  replaces         UserSession[] @relation("SessionReplacement")
+
+  @@index([userId])
+  @@index([replacedById])
+  @@index([familyId])
+  @@index([expiresAt])
+  @@map("user_sessions")
+}
+
+model AuthToken {
+  id        String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String        @map("user_id") @db.Uuid
+  type      AuthTokenType
+  tokenHash String        @unique @map("token_hash")
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  expiresAt DateTime      @map("expires_at") @db.Timestamptz(6)
+  usedAt    DateTime?     @map("used_at") @db.Timestamptz(6)
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type, createdAt])
+  @@index([expiresAt])
+  @@map("auth_tokens")
+}
+
+// --- Educacional: catálogo --------------------------------------------------
+
+model Instructor {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String?  @unique @map("user_id") @db.Uuid
+  name      String
+  bio       String?
+  photoUrl  String?  @map("photo_url")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  courses   Course[]
+
+  @@map("instructors")
+}
+
+model Category {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug        String   @unique
+  name        String
+  description String?
+  sortOrder   Int      @default(0) @map("sort_order")
+  isActive    Boolean  @default(true) @map("is_active")
+  courses     Course[]
+
+  @@map("categories")
+}
+
+model Course {
+  id               String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  categoryId       String       @map("category_id") @db.Uuid
+  instructorId     String?      @map("instructor_id") @db.Uuid
+  slug             String       @unique
+  title            String
+  shortDescription String       @map("short_description")
+  description      String?
+  level            CourseLevel  @default(BEGINNER)
+  workloadHours    Int          @map("workload_hours")
+  priceCents       Int          @map("price_cents")
+  currency         String       @default("BRL") @db.Char(3)
+  accessType       AccessType   @default(LIFETIME) @map("access_type")
+  accessDays       Int?         @map("access_days")
+  thumbnailUrl     String?      @map("thumbnail_url")
+  promoPriceCents  Int?         @map("promo_price_cents")
+  promoStartsAt    DateTime?    @map("promo_starts_at") @db.Timestamptz(6)
+  promoEndsAt      DateTime?    @map("promo_ends_at") @db.Timestamptz(6)
+  status           CourseStatus @default(DRAFT)
+  publishedAt      DateTime?    @map("published_at") @db.Timestamptz(6)
+  createdAt        DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  category         Category     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  instructor       Instructor?  @relation(fields: [instructorId], references: [id], onDelete: SetNull)
+  modules          CourseModule[]
+  orderItems       OrderItem[]
+  enrollments      Enrollment[]
+  exam             Exam?
+  certificates     Certificate[]
+
+  @@index([categoryId])
+  @@index([instructorId])
+  @@index([status])
+  @@map("courses")
+}
+
+model CourseModule {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  courseId    String   @map("course_id") @db.Uuid
+  title       String
+  description String?
+  position    Int
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons     Lesson[]
+
+  @@unique([courseId, position])
+  @@map("course_modules")
+}
+
+model Lesson {
+  id              String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  moduleId        String             @map("module_id") @db.Uuid
+  title           String
+  description     String?
+  type            LessonType         @default(VIDEO)
+  videoRef        String?            @map("video_ref")
+  content         String?
+  durationSeconds Int?               @map("duration_seconds")
+  isFreePreview   Boolean            @default(false) @map("is_free_preview")
+  isRequired      Boolean            @default(true) @map("is_required")
+  position        Int
+  status          PublishStatus      @default(DRAFT)
+  createdAt       DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime           @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  module          CourseModule       @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  attachments     LessonAttachment[]
+  progress        LessonProgress[]
+
+  @@unique([moduleId, position])
+  @@map("lessons")
+}
+
+model LessonAttachment {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lessonId   String   @map("lesson_id") @db.Uuid
+  name       String
+  storageKey String   @map("storage_key")
+  mimeType   String   @map("mime_type")
+  sizeBytes  BigInt   @map("size_bytes")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  lesson     Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([lessonId])
+  @@map("lesson_attachments")
+}
+
+// --- Comercial --------------------------------------------------------------
+
+model Order {
+  id          String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String      @map("user_id") @db.Uuid
+  status      OrderStatus @default(PENDING)
+  totalCents  Int         @map("total_cents")
+  currency    String      @default("BRL") @db.Char(3)
+  paidAt      DateTime?   @map("paid_at") @db.Timestamptz(6)
+  cancelledAt DateTime?   @map("cancelled_at") @db.Timestamptz(6)
+  expiresAt   DateTime?   @map("expires_at") @db.Timestamptz(6)
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  items       OrderItem[]
+  payments    Payment[]
+
+  @@index([userId])
+  @@index([status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id             String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId        String       @map("order_id") @db.Uuid
+  courseId       String       @map("course_id") @db.Uuid
+  titleSnapshot  String       @map("title_snapshot")
+  unitPriceCents Int          @map("unit_price_cents")
+  order          Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  course         Course       @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  enrollments    Enrollment[]
+
+  @@unique([orderId, courseId])
+  @@index([courseId])
+  @@map("order_items")
+}
+
+model Payment {
+  id                String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId           String                @map("order_id") @db.Uuid
+  provider          PaymentProvider
+  providerPaymentId String                @map("provider_payment_id")
+  method            PaymentMethod
+  status            PaymentStatus         @default(PENDING)
+  amountCents       Int                   @map("amount_cents")
+  paidAt            DateTime?             @map("paid_at") @db.Timestamptz(6)
+  paymentData       Json                  @default("{}") @map("payment_data")
+  expiresAt         DateTime?             @map("expires_at") @db.Timestamptz(6)
+  createdAt         DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime              @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  order             Order                 @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  webhookEvents     PaymentWebhookEvent[]
+
+  // O índice único parcial (um pagamento PENDING por pedido) existe só no SQL.
+  @@unique([provider, providerPaymentId])
+  @@index([orderId])
+  @@index([status])
+  @@map("payments")
+}
+
+model PaymentWebhookEvent {
+  id              String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider        PaymentProvider
+  providerEventId String          @map("provider_event_id")
+  eventType       String          @map("event_type")
+  paymentId       String?         @map("payment_id") @db.Uuid
+  payload         Json
+  signatureValid  Boolean         @map("signature_valid")
+  status          WebhookStatus   @default(RECEIVED)
+  errorMessage    String?         @map("error_message")
+  receivedAt      DateTime        @default(now()) @map("received_at") @db.Timestamptz(6)
+  processedAt     DateTime?       @map("processed_at") @db.Timestamptz(6)
+  payment         Payment?        @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  @@unique([provider, providerEventId], map: "payment_webhook_events_provider_event_key")
+  @@index([paymentId])
+  @@index([status])
+  @@map("payment_webhook_events")
+}
+
+// --- Educacional: matrículas, avaliações, certificados -----------------------
+
+model Enrollment {
+  id            String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String           @map("user_id") @db.Uuid
+  courseId      String           @map("course_id") @db.Uuid
+  orderItemId   String?          @map("order_item_id") @db.Uuid
+  grantedById   String?          @map("granted_by_id") @db.Uuid
+  source        EnrollmentSource
+  status        EnrollmentStatus @default(ACTIVE)
+  accessType    AccessType       @map("access_type")
+  startedAt     DateTime         @default(now()) @map("started_at") @db.Timestamptz(6)
+  expiresAt     DateTime?        @map("expires_at") @db.Timestamptz(6)
+  completedAt   DateTime?        @map("completed_at") @db.Timestamptz(6)
+  cancelledAt   DateTime?        @map("cancelled_at") @db.Timestamptz(6)
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user          User             @relation("EnrollmentUser", fields: [userId], references: [id], onDelete: Restrict)
+  grantedBy     User?            @relation("EnrollmentGrantedBy", fields: [grantedById], references: [id], onDelete: SetNull)
+  course        Course           @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  orderItem     OrderItem?       @relation(fields: [orderItemId], references: [id], onDelete: SetNull)
+  progress      LessonProgress[]
+  attempts      ExamAttempt[]
+  certificate   Certificate?
+
+  // O índice único parcial (uma matrícula ACTIVE/SUSPENDED por usuário e curso) existe só no SQL.
+  @@unique([id, courseId], map: "enrollments_id_course_id_key")
+  @@unique([id, userId], map: "enrollments_id_user_id_key")
+  @@index([userId])
+  @@index([courseId])
+  @@index([orderItemId])
+  @@index([grantedById])
+  @@map("enrollments")
+}
+
+model LessonProgress {
+  id                  String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  enrollmentId        String     @map("enrollment_id") @db.Uuid
+  lessonId            String     @map("lesson_id") @db.Uuid
+  startedAt           DateTime   @default(now()) @map("started_at") @db.Timestamptz(6)
+  completedAt         DateTime?  @map("completed_at") @db.Timestamptz(6)
+  lastPositionSeconds Int        @default(0) @map("last_position_seconds")
+  updatedAt           DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  enrollment          Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  lesson              Lesson     @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([enrollmentId, lessonId])
+  @@index([lessonId])
+  @@map("lesson_progress")
+}
+
+model Exam {
+  id               String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  courseId         String         @unique @map("course_id") @db.Uuid
+  title            String
+  description      String?
+  passingGrade     Decimal        @default(7.00) @map("passing_grade") @db.Decimal(4, 2)
+  maxAttempts      Int?           @map("max_attempts")
+  timeLimitMinutes Int?           @map("time_limit_minutes")
+  status           PublishStatus  @default(DRAFT)
+  createdAt        DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  course           Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  questions        ExamQuestion[]
+  attempts         ExamAttempt[]
+
+  @@map("exams")
+}
+
+model ExamQuestion {
+  id        String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  examId    String       @map("exam_id") @db.Uuid
+  statement String
+  position  Int
+  weight    Decimal      @default(1) @db.Decimal(5, 2)
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  exam      Exam         @relation(fields: [examId], references: [id], onDelete: Cascade)
+  options   ExamOption[]
+  answers   ExamAnswer[]
+
+  @@unique([examId, position])
+  @@map("exam_questions")
+}
+
+model ExamOption {
+  id         String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  questionId String       @map("question_id") @db.Uuid
+  text       String
+  isCorrect  Boolean      @default(false) @map("is_correct")
+  position   Int
+  question   ExamQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answers    ExamAnswer[]
+
+  @@unique([questionId, position])
+  @@unique([id, questionId], map: "exam_options_id_question_id_key")
+  @@map("exam_options")
+}
+
+model ExamAttempt {
+  id            String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  examId        String        @map("exam_id") @db.Uuid
+  enrollmentId  String        @map("enrollment_id") @db.Uuid
+  attemptNumber Int           @map("attempt_number")
+  status        AttemptStatus @default(IN_PROGRESS)
+  startedAt     DateTime      @default(now()) @map("started_at") @db.Timestamptz(6)
+  submittedAt   DateTime?     @map("submitted_at") @db.Timestamptz(6)
+  grade         Decimal?      @db.Decimal(4, 2)
+  passed        Boolean?
+  exam          Exam          @relation(fields: [examId], references: [id], onDelete: Restrict)
+  enrollment    Enrollment    @relation(fields: [enrollmentId], references: [id], onDelete: Restrict)
+  answers       ExamAnswer[]
+  certificates  Certificate[]
+
+  // O índice único parcial (uma tentativa IN_PROGRESS por matrícula e avaliação) existe só no SQL.
+  @@unique([enrollmentId, examId, attemptNumber])
+  @@unique([id, enrollmentId], map: "exam_attempts_id_enrollment_key")
+  @@index([examId])
+  @@map("exam_attempts")
+}
+
+model ExamAnswer {
+  id         String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  attemptId  String       @map("attempt_id") @db.Uuid
+  questionId String       @map("question_id") @db.Uuid
+  optionId   String?      @map("option_id") @db.Uuid
+  isCorrect  Boolean?     @map("is_correct")
+  answeredAt DateTime     @default(now()) @map("answered_at") @db.Timestamptz(6)
+  attempt    ExamAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question   ExamQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  option     ExamOption?  @relation(fields: [optionId, questionId], references: [id, questionId], onDelete: Restrict)
+
+  @@unique([attemptId, questionId])
+  @@index([questionId])
+  @@index([optionId])
+  @@map("exam_answers")
+}
+
+model Certificate {
+  id            String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code          String             @unique
+  enrollmentId  String             @unique @map("enrollment_id") @db.Uuid
+  attemptId     String?            @map("attempt_id") @db.Uuid
+  userId        String             @map("user_id") @db.Uuid
+  courseId      String             @map("course_id") @db.Uuid
+  holderName    String             @map("holder_name")
+  courseTitle   String             @map("course_title")
+  workloadHours Int                @map("workload_hours")
+  status        CertificateStatus  @default(ISSUED)
+  issuedAt      DateTime           @default(now()) @map("issued_at") @db.Timestamptz(6)
+  revokedAt     DateTime?          @map("revoked_at") @db.Timestamptz(6)
+  revokedReason String?            @map("revoked_reason")
+  enrollment    Enrollment         @relation(fields: [enrollmentId], references: [id], onDelete: Restrict)
+  attempt       ExamAttempt?       @relation(fields: [attemptId], references: [id], onDelete: Restrict)
+  user          User               @relation(fields: [userId], references: [id], onDelete: Restrict)
+  course        Course             @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  events        CertificateEvent[]
+
+  @@index([attemptId])
+  @@index([userId])
+  @@index([courseId])
+  @@map("certificates")
+}
+
+model CertificateEvent {
+  id            String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  certificateId String               @map("certificate_id") @db.Uuid
+  type          CertificateEventType
+  actorUserId   String?              @map("actor_user_id") @db.Uuid
+  metadata      Json                 @default("{}")
+  createdAt     DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  certificate   Certificate          @relation(fields: [certificateId], references: [id], onDelete: Cascade)
+  actor         User?                @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([certificateId, createdAt])
+  @@index([actorUserId])
+  @@map("certificate_events")
+}
+
+// --- Transversal ------------------------------------------------------------
+
+model AuditLog {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorUserId String?  @map("actor_user_id") @db.Uuid // sem FK: a trilha é imutável
+  action      String
+  entityType  String   @map("entity_type")
+  entityId    String?  @map("entity_id")
+  metadata    Json     @default("{}")
+  ipAddress   String?  @map("ip_address") @db.Inet
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([actorUserId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// --- Suporte ao aluno --------------------------------------------------------
+
+model SupportTicket {
+  id            String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String          @map("user_id") @db.Uuid
+  category      SupportCategory
+  subject       String
+  status        SupportStatus   @default(OPEN)
+  createdAt     DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  lastMessageAt DateTime        @default(now()) @map("last_message_at") @db.Timestamptz(6)
+  closedAt      DateTime?       @map("closed_at") @db.Timestamptz(6)
+
+  user     User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+  messages SupportMessage[]
+
+  @@index([userId, lastMessageAt(sort: Desc)])
+  @@index([status, lastMessageAt(sort: Desc)])
+  @@map("support_tickets")
+}
+
+model SupportMessage {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ticketId     String   @map("ticket_id") @db.Uuid
+  authorUserId String?  @map("author_user_id") @db.Uuid
+  fromStaff    Boolean  @map("from_staff")
+  body         String
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  ticket SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author User?         @relation("SupportMessageAuthor", fields: [authorUserId], references: [id], onDelete: SetNull)
+
+  @@index([ticketId, createdAt])
+  @@index([authorUserId])
+  @@map("support_messages")
+}

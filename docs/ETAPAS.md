@@ -1,0 +1,44 @@
+# Etapas da Academy
+
+Histórico do que foi feito em cada etapa, só da Academy. Cada etapa foi feita após autorização explícita. A numeração é a do projeto original (a etapa 3, o site institucional, pertence ao repositório `zinidtech`). Cada item aponta o documento com os detalhes; as limitações de cada etapa estão nesses documentos e nada aqui afirma mais do que eles.
+
+## Etapa 1: arquitetura e estrutura
+Monorepositório com npm workspaces, convenções, Docker Compose local (PostgreSQL e Mailpit), `.env.example`. Docs: [`ARCHITECTURE.md`](ARCHITECTURE.md), [`INSTALLATION.md`](INSTALLATION.md), [`DEPLOYMENT.md`](DEPLOYMENT.md).
+
+## Etapa 2: identidade visual
+Submarca Academy (logotipos, ícones) e tokens de design (`packages/ui`, `assets/branding/academy`). As diretrizes de marca ficam no repositório `zinidtech`.
+
+## Etapa 4: backend e banco de dados
+Núcleo da API independente do Express (rotas, CORS, limites, erros, envelope, OpenAPI) e modelagem em PostgreSQL com restrições, índices e gatilhos, testados em PostgreSQL 16 real. Docs: [`API.md`](API.md), [`DATABASE.md`](DATABASE.md).
+
+## Etapa 5: autenticação e usuários
+Cadastro, confirmação de e-mail, login, refresh com rotação e detecção de reuso, recuperação de senha, perfil, sessões, RBAC (SUPER_ADMIN, ADMIN, INSTRUCTOR, STUDENT), CPF cifrado com índice cego (LGPD). Doc: [`AUTHENTICATION.md`](AUTHENTICATION.md). Limite: Argon2 real e SMTP não foram executados.
+
+## Etapa 6: cursos, módulos, aulas e progresso
+Vitrine, administração do catálogo, preço promocional, progresso com a regra dos 80%. Doc: [`COURSES.md`](COURSES.md). Limite: sem vídeo e sem envio de arquivos (provedores não escolhidos).
+
+## Etapa 7: avaliações
+Uma avaliação por curso, correção no servidor por funções SQL atômicas, gabarito nunca enviado ao aluno, tentativas e prazo. Doc: [`EXAMS.md`](EXAMS.md).
+
+## Etapa 8: pedidos, pagamentos e matrículas
+Núcleo neutro de gateway (pedidos, webhooks idempotentes, reembolso total, matrículas, liberação administrativa) e adaptador do Banco Inter só PIX. Doc: [`PAYMENTS.md`](PAYMENTS.md). Limite: o adaptador do Inter **nunca foi executado contra o Inter**; sem boleto nem cartão.
+
+## Etapa 9: certificados
+Emissão atômica em SQL, PDF com QR Code gerado no backend, validação pública, revogação. Doc: [`CERTIFICATES.md`](CERTIFICATES.md). Limite: sem textos oficiais, assinatura nem carimbo da empresa (não inventados).
+
+## Etapa 10: Academy do aluno
+Aplicação estática em TypeScript sem framework: catálogo, compra, aulas, avaliação, certificados, pedidos, perfil, validação pública. Doc: [`ACADEMY-WEB.md`](ACADEMY-WEB.md). Limite: sem vídeo, sem anexos, só PIX; só testada em Chrome.
+
+## Etapa 11: painel administrativo
+Painel (números e relatório de vendas), cursos, aulas, avaliações, pedidos, matrículas, certificados, usuários e auditoria, em `/admin`. Doc: [`ADMIN.md`](ADMIN.md). Na separação, as telas de serviços, mensagens e configurações do site institucional saíram daqui.
+
+## Separação e suporte ao aluno (2026-12-10)
+A Academy passou a ter repositório, API e banco próprios, sem nada do institucional, e ganhou o suporte ao aluno (pedidos com conversa e painel de atendimento). Docs: [`SEPARACAO.md`](SEPARACAO.md), [`SUPPORT.md`](SUPPORT.md).
+
+Verificado ao fechar esta etapa, neste ambiente: suíte do backend com PostgreSQL real, 491 testes, 0 falhas; suíte da Academy, 189 testes, 0 falhas; verificação de tipos sem erros nos dois; 22 de 22 verificações em Chrome real do suporte.
+
+## Próximas etapas (não iniciadas)
+- Etapa 12: segurança, testes e implantação (precisa de autorização).
+- Adaptador do Mercado Pago (precisa de autorização).
+- Chatbot de perguntas frequentes, opcional (ver [`SUPPORT.md`](SUPPORT.md)).
+- Pendências conhecidas: provedor de vídeo e arquivos, e-mail transacional, hospedagem, textos de privacidade e da empresa, anti-robô no cadastro, e a primeira execução real de Express, Prisma, Argon2, SMTP e Docker.

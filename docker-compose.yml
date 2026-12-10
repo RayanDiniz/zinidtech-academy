@@ -1,0 +1,83 @@
+# Infraestrutura local de desenvolvimento da ZinidTech Academy (API e banco próprios).
+# Por padrão sobem só o PostgreSQL e o Mailpit.
+# A API (Fase 4) fica no perfil "api":  docker compose --profile api up -d --build
+# (migrações automáticas antes da API). O academy-web é estático e ainda não tem Dockerfile.
+name: zinidtech-academy
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zinidtech-academy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-zinidtech_academy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: ${POSTGRES_DB:-zinidtech_academy}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-zinidtech_academy} -d ${POSTGRES_DB:-zinidtech_academy}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Caixa de e-mail local para testar confirmação de e-mail, recuperação de senha e aviso de suporte.
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: zinidtech-academy-mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"   # SMTP
+      - "127.0.0.1:8025:8025"   # Interface web
+
+  # Aplica as migrações SQL (apps/backend/prisma/migrations) e termina.
+  migrate:
+    profiles: ["api"]
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: zinidtech-academy-migrate
+    command: ["npx", "prisma", "migrate", "deploy", "--schema", "apps/backend/prisma/schema.prisma"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-zinidtech_academy}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-zinidtech_academy}?schema=public
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    profiles: ["api"]
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: zinidtech-academy-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      API_PORT: "3000"
+      DATABASE_URL: postgresql://${POSTGRES_USER:-zinidtech_academy}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-zinidtech_academy}?schema=public
+      ACADEMY_URL: ${ACADEMY_URL:-http://localhost:5174}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SUPPORT_TO: ${SUPPORT_TO:-equipe@zinidtech.local}
+      MAIL_FROM: ${MAIL_FROM:-ZinidTech Academy <nao-responda@zinidtech.com.br>}
+      # Autenticação: sem valor padrão de propósito. Se faltar, a API recusa subir e diz qual variável falta (veja .env.example).
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-}
+      CPF_ENCRYPTION_KEY: ${CPF_ENCRYPTION_KEY:-}
+      CPF_HASH_KEY: ${CPF_HASH_KEY:-}
+      JWT_ACCESS_TTL: ${JWT_ACCESS_TTL:-15m}
+      JWT_REFRESH_TTL: ${JWT_REFRESH_TTL:-30d}
+      PRIVACY_POLICY_VERSION: ${PRIVACY_POLICY_VERSION:-}
+    ports:
+      - "127.0.0.1:${API_PORT:-3000}:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_started
+
+volumes:
+  postgres-data:

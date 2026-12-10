@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Padrão de trilhas ZinidTech">
+  <title>Padrão de trilhas ZinidTech</title>
+  <rect width="160" height="160" fill="none"/>
+  <g fill="none" stroke="#303139" stroke-width="1">
+    <path d="M0 40H64L96 72H160"/>
+    <path d="M0 120H32L64 88H112L136 112H160"/>
+    <path d="M80 0V24L96 40"/>
+  </g>
+  <g fill="#101114" stroke="#303139" stroke-width="1">
+    <circle cx="64" cy="40" r="3"/><circle cx="96" cy="72" r="3"/>
+    <circle cx="32" cy="120" r="3"/><circle cx="112" cy="88" r="3"/>
+  </g>
+  <circle cx="96" cy="40" r="3" fill="#E32636"/>
+</svg>

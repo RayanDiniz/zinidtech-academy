@@ -1,0 +1,36 @@
+/* Design tokens ZinidTech. Espelha tokens.json (fonte de verdade). */
+:root {
+  /* Cores de marca */
+  --zt-red: #E32636;
+  --zt-red-secondary: #C91D2B;
+
+  /* Fundos (tema escuro) */
+  --zt-bg-primary: #101114;
+  --zt-bg-secondary: #17181D;
+  --zt-bg-surface: #202127;
+
+  /* Texto e bordas */
+  --zt-text-primary: #FFFFFF;
+  --zt-text-muted: #A1A1AA;
+  --zt-border: #303139;
+  --zt-white: #FFFFFF;
+
+  /* Tipografia */
+  --zt-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --zt-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Espaçamento (base 4px) */
+  --zt-space-1: 0.25rem;
+  --zt-space-2: 0.5rem;
+  --zt-space-3: 0.75rem;
+  --zt-space-4: 1rem;
+  --zt-space-6: 1.5rem;
+  --zt-space-8: 2rem;
+  --zt-space-12: 3rem;
+  --zt-space-16: 4rem;
+
+  /* Raios */
+  --zt-radius-sm: 0.25rem;
+  --zt-radius-md: 0.5rem;
+  --zt-radius-lg: 0.75rem;
+}

@@ -1,0 +1,27 @@
+{
+  "name": "zinidtech-academy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ZinidTech Academy: plataforma de cursos (aplicação do aluno, painel administrativo e API própria com banco próprio)",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.18.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "academy:build": "npm run build -w @zinidtech/academy-web",
+    "academy:serve": "npm run serve -w @zinidtech/academy-web",
+    "academy:test": "npm test -w @zinidtech/academy-web",
+    "docker:api": "docker compose --profile api up -d --build",
+    "backend:dev": "npm run dev -w @zinidtech/backend",
+    "backend:test": "npm test -w @zinidtech/backend",
+    "backend:typecheck": "npm run typecheck -w @zinidtech/backend"
+  }
+}

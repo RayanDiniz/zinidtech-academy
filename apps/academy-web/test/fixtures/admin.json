@@ -1,0 +1,856 @@
+{
+  "login": {
+    "success": true,
+    "message": "Login realizado com sucesso",
+    "data": {
+      "accessToken": "ACCESS-TOKEN-DE-TESTE",
+      "tokenType": "Bearer",
+      "expiresIn": 900,
+      "refreshToken": "REFRESH-TOKEN-DE-TESTE",
+      "refreshExpiresAt": "2026-01-31T12:00:00.000Z",
+      "user": {
+        "id": "35729302-a1e8-4323-a848-d3c84e348889",
+        "name": "Pessoa ADMIN",
+        "email": "admin@exemplo.com.br",
+        "role": "ADMIN"
+      }
+    },
+    "meta": {}
+  },
+  "categoryCreated": {
+    "success": true,
+    "message": "Categoria criada",
+    "data": {
+      "id": "d1ec67cc-13d7-450c-aa6c-5a3d7c61df31",
+      "slug": "redes-opticas"
+    },
+    "meta": {}
+  },
+  "categories": {
+    "success": true,
+    "message": "Categorias",
+    "data": [
+      {
+        "id": "aa3e4d63-b0ee-48c6-9bbf-63c0270a7284",
+        "slug": "redes-de-computadores",
+        "name": "Redes de computadores",
+        "description": null,
+        "sortOrder": 1,
+        "isActive": true
+      },
+      {
+        "id": "d1ec67cc-13d7-450c-aa6c-5a3d7c61df31",
+        "isActive": true,
+        "slug": "redes-opticas",
+        "name": "Redes Ópticas",
+        "description": null,
+        "sortOrder": 0
+      }
+    ],
+    "meta": {}
+  },
+  "instructorCreated": {
+    "success": true,
+    "message": "Instrutor criado",
+    "data": {
+      "id": "c427b65c-cf6e-466b-b262-3c7e671b9191"
+    },
+    "meta": {}
+  },
+  "instructors": {
+    "success": true,
+    "message": "Instrutores",
+    "data": [
+      {
+        "id": "c427b65c-cf6e-466b-b262-3c7e671b9191",
+        "name": "Rayan Diniz",
+        "bio": "Projetista de redes.",
+        "photoUrl": null
+      }
+    ],
+    "meta": {}
+  },
+  "courseCreated": {
+    "success": true,
+    "message": "Curso",
+    "data": {
+      "id": "9099cbfc-537c-495e-a463-db7b2128d6ee",
+      "slug": "projetista-ftth",
+      "title": "Projetista FTTH",
+      "shortDescription": "Do cabo ao roteamento.",
+      "description": null,
+      "status": "DRAFT",
+      "level": "INTERMEDIATE",
+      "workloadHours": 40,
+      "priceCents": 19699,
+      "currency": "BRL",
+      "promo": null,
+      "effectivePrice": {
+        "currency": "BRL",
+        "amountCents": 19699,
+        "fullCents": 19699,
+        "promotional": null
+      },
+      "access": {
+        "type": "LIFETIME",
+        "days": null
+      },
+      "thumbnailUrl": null,
+      "category": {
+        "id": "aa3e4d63-b0ee-48c6-9bbf-63c0270a7284",
+        "slug": "redes-de-computadores",
+        "name": "Redes de computadores"
+      },
+      "instructor": null,
+      "lessonCount": 1,
+      "durationSeconds": 600,
+      "publishedAt": null,
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "updatedAt": "2026-01-01T12:00:00.000Z",
+      "modules": [
+        {
+          "id": "2c5abeae-8824-4d55-b929-397e4ae94918",
+          "title": "Fundamentos",
+          "description": null,
+          "position": 1,
+          "lessons": [
+            {
+              "id": "1e2518ff-3fc2-4792-ad32-493460ac31bf",
+              "moduleId": "2c5abeae-8824-4d55-b929-397e4ae94918",
+              "title": "Aula 1",
+              "description": null,
+              "type": "TEXT",
+              "videoRef": null,
+              "content": "Texto da aula.",
+              "durationSeconds": 600,
+              "isFreePreview": false,
+              "isRequired": true,
+              "position": 1,
+              "status": "PUBLISHED",
+              "attachments": []
+            },
+            {
+              "id": "56abbcf5-6779-4057-9923-491afc2907e1",
+              "moduleId": "2c5abeae-8824-4d55-b929-397e4ae94918",
+              "title": "Aula rascunho",
+              "description": null,
+              "type": "TEXT",
+              "videoRef": null,
+              "content": "Conteúdo da aula",
+              "durationSeconds": 600,
+              "isFreePreview": false,
+              "isRequired": true,
+              "position": 2,
+              "status": "DRAFT",
+              "attachments": []
+            }
+          ]
+        }
+      ]
+    },
+    "meta": {}
+  },
+  "courses": {
+    "success": true,
+    "message": "Cursos",
+    "data": [
+      {
+        "id": "9099cbfc-537c-495e-a463-db7b2128d6ee",
+        "slug": "projetista-ftth",
+        "title": "Projetista FTTH",
+        "shortDescription": "Do cabo ao roteamento.",
+        "description": null,
+        "status": "DRAFT",
+        "level": "INTERMEDIATE",
+        "workloadHours": 40,
+        "priceCents": 19699,
+        "currency": "BRL",
+        "promo": null,
+        "effectivePrice": {
+          "currency": "BRL",
+          "amountCents": 19699,
+          "fullCents": 19699,
+          "promotional": null
+        },
+        "access": {
+          "type": "LIFETIME",
+          "days": null
+        },
+        "thumbnailUrl": null,
+        "category": {
+          "id": "aa3e4d63-b0ee-48c6-9bbf-63c0270a7284",
+          "slug": "redes-de-computadores",
+          "name": "Redes de computadores"
+        },
+        "instructor": null,
+        "lessonCount": 1,
+        "durationSeconds": 600,
+        "publishedAt": null,
+        "createdAt": "2026-01-01T12:00:00.000Z",
+        "updatedAt": "2026-01-01T12:00:00.000Z"
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "pageSize": 20,
+      "total": 1,
+      "totalPages": 1
+    }
+  },
+  "lesson": {
+    "success": true,
+    "message": "Aula",
+    "data": {
+      "id": "1e2518ff-3fc2-4792-ad32-493460ac31bf",
+      "moduleId": "2c5abeae-8824-4d55-b929-397e4ae94918",
+      "title": "Aula 1",
+      "description": null,
+      "type": "TEXT",
+      "videoRef": null,
+      "content": "Texto da aula.",
+      "durationSeconds": 600,
+      "isFreePreview": false,
+      "isRequired": true,
+      "position": 1,
+      "status": "PUBLISHED",
+      "attachments": []
+    },
+    "meta": {}
+  },
+  "lessonDraft": {
+    "success": true,
+    "message": "Aula",
+    "data": {
+      "id": "56abbcf5-6779-4057-9923-491afc2907e1",
+      "moduleId": "2c5abeae-8824-4d55-b929-397e4ae94918",
+      "title": "Aula rascunho",
+      "description": null,
+      "type": "TEXT",
+      "videoRef": null,
+      "content": "Conteúdo da aula",
+      "durationSeconds": 600,
+      "isFreePreview": false,
+      "isRequired": true,
+      "position": 2,
+      "status": "DRAFT",
+      "attachments": []
+    },
+    "meta": {}
+  },
+  "courseAfterPublish": {
+    "success": true,
+    "message": "Curso",
+    "data": {
+      "id": "9099cbfc-537c-495e-a463-db7b2128d6ee",
+      "slug": "projetista-ftth",
+      "title": "Projetista FTTH",
+      "shortDescription": "Do cabo ao roteamento.",
+      "description": null,
+      "status": "PUBLISHED",
+      "level": "INTERMEDIATE",
+      "workloadHours": 40,
+      "priceCents": 19699,
+      "currency": "BRL",
+      "promo": null,
+      "effectivePrice": {
+        "currency": "BRL",
+        "amountCents": 19699,
+        "fullCents": 19699,
+        "promotional": null
+      },
+      "access": {
+        "type": "LIFETIME",
+        "days": null
+      },
+      "thumbnailUrl": null,
+      "category": {
+        "id": "aa3e4d63-b0ee-48c6-9bbf-63c0270a7284",
+        "slug": "redes-de-computadores",
+        "name": "Redes de computadores"
+      },
+      "instructor": null,
+      "lessonCount": 1,
+      "durationSeconds": 600,
+      "publishedAt": "2026-01-01T12:00:00.000Z",
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "updatedAt": "2026-01-01T12:00:00.000Z",
+      "modules": [
+        {
+          "id": "2c5abeae-8824-4d55-b929-397e4ae94918",
+          "title": "Fundamentos",
+          "description": null,
+          "position": 1,
+          "lessons": [
+            {
+              "id": "1e2518ff-3fc2-4792-ad32-493460ac31bf",
+              "moduleId": "2c5abeae-8824-4d55-b929-397e4ae94918",
+              "title": "Aula 1",
+              "description": null,
+              "type": "TEXT",
+              "videoRef": null,
+              "content": "Texto da aula.",
+              "durationSeconds": 600,
+              "isFreePreview": false,
+              "isRequired": true,
+              "position": 1,
+              "status": "PUBLISHED",
+              "attachments": []
+            },
+            {
+              "id": "56abbcf5-6779-4057-9923-491afc2907e1",
+              "moduleId": "2c5abeae-8824-4d55-b929-397e4ae94918",
+              "title": "Aula rascunho",
+              "description": null,
+              "type": "TEXT",
+              "videoRef": null,
+              "content": "Conteúdo da aula",
+              "durationSeconds": 600,
+              "isFreePreview": false,
+              "isRequired": true,
+              "position": 2,
+              "status": "DRAFT",
+              "attachments": []
+            }
+          ]
+        }
+      ]
+    },
+    "meta": {}
+  },
+  "courseDraftOnly": {
+    "success": true,
+    "message": "Curso",
+    "data": {
+      "id": "2ca9a0c1-a815-4421-8c6d-a0e628e25b77",
+      "slug": "curso-gratuito",
+      "title": "Curso gratuito",
+      "shortDescription": "Do cabo ao roteamento.",
+      "description": null,
+      "status": "DRAFT",
+      "level": "BEGINNER",
+      "workloadHours": 20,
+      "priceCents": 0,
+      "currency": "BRL",
+      "promo": null,
+      "effectivePrice": {
+        "currency": "BRL",
+        "amountCents": 0,
+        "fullCents": 0,
+        "promotional": null
+      },
+      "access": {
+        "type": "LIFETIME",
+        "days": null
+      },
+      "thumbnailUrl": null,
+      "category": {
+        "id": "aa3e4d63-b0ee-48c6-9bbf-63c0270a7284",
+        "slug": "redes-de-computadores",
+        "name": "Redes de computadores"
+      },
+      "instructor": null,
+      "lessonCount": 0,
+      "durationSeconds": 0,
+      "publishedAt": null,
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "updatedAt": "2026-01-01T12:00:00.000Z",
+      "modules": []
+    },
+    "meta": {}
+  },
+  "examMissing": {
+    "success": false,
+    "message": "Este curso ainda não tem avaliação.",
+    "data": null,
+    "meta": {
+      "code": "NOT_FOUND",
+      "requestId": "req-20"
+    }
+  },
+  "exam": {
+    "success": true,
+    "message": "Avaliação",
+    "data": {
+      "id": "0c9c66f8-1632-4793-9de7-2e7a7a1cfaab",
+      "courseId": "9099cbfc-537c-495e-a463-db7b2128d6ee",
+      "title": "Avaliação final",
+      "description": null,
+      "passingGrade": 7,
+      "maxAttempts": 3,
+      "timeLimitMinutes": null,
+      "status": "DRAFT",
+      "attemptCount": 0,
+      "contentLocked": false,
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "updatedAt": "2026-01-01T12:00:00.000Z",
+      "questions": [
+        {
+          "id": "31db4e72-74e8-43a8-bc55-a2046ae22db1",
+          "statement": "Qual a unidade da atenuação?",
+          "weight": 1,
+          "position": 1,
+          "options": [
+            {
+              "id": "1d9742f1-fc83-4169-9640-df3a32d0d406",
+              "text": "dB",
+              "isCorrect": true,
+              "position": 1
+            },
+            {
+              "id": "29ff68ed-dda5-41e2-bc20-30b0efe19032",
+              "text": "Hz",
+              "isCorrect": false,
+              "position": 2
+            }
+          ]
+        }
+      ],
+      "publishProblems": []
+    },
+    "meta": {}
+  },
+  "ordersPending": {
+    "success": true,
+    "message": "Pedidos",
+    "data": [
+      {
+        "id": "bb845d32-9881-4b1b-84cb-f6f88fd735ca",
+        "status": "PENDING",
+        "totalCents": 19699,
+        "currency": "BRL",
+        "createdAt": "2026-01-01T12:00:00.000Z",
+        "paidAt": null,
+        "cancelledAt": null,
+        "expiresAt": "2026-01-03T12:00:00.000Z",
+        "items": [
+          {
+            "id": "829389fe-d751-4c64-91f2-0a6ffe5aa875",
+            "courseId": "9099cbfc-537c-495e-a463-db7b2128d6ee",
+            "title": "Projetista FTTH",
+            "unitPriceCents": 19699
+          }
+        ],
+        "payments": [
+          {
+            "id": "fdfc1461-14b3-4088-9011-6223f75edf37",
+            "method": "PIX",
+            "status": "PENDING",
+            "amountCents": 19699,
+            "expiresAt": "2026-01-03T12:00:00.000Z",
+            "createdAt": "2026-01-01T12:00:00.000Z",
+            "instructions": {
+              "pixCopyPaste": "000201PIX1"
+            },
+            "provider": "INTER",
+            "providerPaymentId": "fake_1",
+            "paidAt": null
+          }
+        ],
+        "userId": "85567ff1-d4ff-4258-830b-fa913326a576"
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "pageSize": 20,
+      "total": 1,
+      "totalPages": 1
+    }
+  },
+  "orderPending": {
+    "success": true,
+    "message": "Pedido",
+    "data": {
+      "id": "bb845d32-9881-4b1b-84cb-f6f88fd735ca",
+      "status": "PENDING",
+      "totalCents": 19699,
+      "currency": "BRL",
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "paidAt": null,
+      "cancelledAt": null,
+      "expiresAt": "2026-01-03T12:00:00.000Z",
+      "items": [
+        {
+          "id": "829389fe-d751-4c64-91f2-0a6ffe5aa875",
+          "courseId": "9099cbfc-537c-495e-a463-db7b2128d6ee",
+          "title": "Projetista FTTH",
+          "unitPriceCents": 19699
+        }
+      ],
+      "payments": [
+        {
+          "id": "fdfc1461-14b3-4088-9011-6223f75edf37",
+          "method": "PIX",
+          "status": "PENDING",
+          "amountCents": 19699,
+          "expiresAt": "2026-01-03T12:00:00.000Z",
+          "createdAt": "2026-01-01T12:00:00.000Z",
+          "instructions": {
+            "pixCopyPaste": "000201PIX1"
+          },
+          "provider": "INTER",
+          "providerPaymentId": "fake_1",
+          "paidAt": null
+        }
+      ],
+      "userId": "85567ff1-d4ff-4258-830b-fa913326a576"
+    },
+    "meta": {}
+  },
+  "enrollments": {
+    "success": true,
+    "message": "Matrículas",
+    "data": [
+      {
+        "id": "12f3c757-45f3-4824-b853-b728453d257b",
+        "userId": "85567ff1-d4ff-4258-830b-fa913326a576",
+        "courseId": "9099cbfc-537c-495e-a463-db7b2128d6ee",
+        "courseTitle": "Projetista FTTH",
+        "source": "ADMIN",
+        "status": "ACTIVE",
+        "hasAccess": true,
+        "accessType": "LIFETIME",
+        "startedAt": "2026-01-01T12:00:00.000Z",
+        "expiresAt": null,
+        "cancelledAt": null,
+        "grantedById": null,
+        "orderId": null
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "pageSize": 20,
+      "total": 1,
+      "totalPages": 1
+    }
+  },
+  "users": {
+    "success": true,
+    "message": "Usuários",
+    "data": [
+      {
+        "id": "35729302-a1e8-4323-a848-d3c84e348889",
+        "name": "Pessoa ADMIN",
+        "email": "admin@exemplo.com.br",
+        "phone": null,
+        "role": "ADMIN",
+        "status": "ACTIVE",
+        "emailVerified": true,
+        "lastLoginAt": "2026-01-01T12:00:00.000Z",
+        "createdAt": "2026-01-01T12:00:00.000Z"
+      },
+      {
+        "id": "85567ff1-d4ff-4258-830b-fa913326a576",
+        "name": "Pessoa STUDENT",
+        "email": "aluno@exemplo.com.br",
+        "phone": null,
+        "role": "STUDENT",
+        "status": "ACTIVE",
+        "emailVerified": true,
+        "lastLoginAt": "2026-01-01T12:00:00.000Z",
+        "createdAt": "2026-01-01T12:00:00.000Z"
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "pageSize": 20,
+      "total": 2,
+      "totalPages": 1
+    }
+  },
+  "user": {
+    "success": true,
+    "message": "Usuário",
+    "data": {
+      "id": "85567ff1-d4ff-4258-830b-fa913326a576",
+      "name": "Pessoa STUDENT",
+      "email": "aluno@exemplo.com.br",
+      "phone": null,
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "lastLoginAt": "2026-01-01T12:00:00.000Z",
+      "createdAt": "2026-01-01T12:00:00.000Z"
+    },
+    "meta": {}
+  },
+  "supportCreated": {
+    "success": true,
+    "message": "Pedido de suporte recebido.",
+    "data": {
+      "id": "07b1b07b-b8af-42b1-9951-bf84150b0c80",
+      "category": "PAYMENT_ACCESS",
+      "subject": "Paguei e o curso não liberou",
+      "status": "OPEN",
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "updatedAt": "2026-01-01T12:00:00.000Z",
+      "lastMessageAt": "2026-01-01T12:00:00.000Z",
+      "closedAt": null,
+      "messages": [
+        {
+          "id": "8f7a1b8a-a900-4890-8f16-f30ee570d0f1",
+          "fromStaff": false,
+          "body": "Paguei ontem e ainda não consigo acessar.",
+          "createdAt": "2026-01-01T12:00:00.000Z"
+        }
+      ]
+    },
+    "meta": {}
+  },
+  "supportMineList": {
+    "success": true,
+    "message": "Meus pedidos de suporte",
+    "data": [
+      {
+        "id": "07b1b07b-b8af-42b1-9951-bf84150b0c80",
+        "category": "PAYMENT_ACCESS",
+        "subject": "Paguei e o curso não liberou",
+        "status": "ANSWERED",
+        "createdAt": "2026-01-01T12:00:00.000Z",
+        "updatedAt": "2026-01-01T12:00:00.000Z",
+        "lastMessageAt": "2026-01-01T12:00:00.000Z",
+        "closedAt": null
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "pageSize": 20,
+      "total": 1,
+      "totalPages": 1
+    }
+  },
+  "supportMine": {
+    "success": true,
+    "message": "Pedido de suporte",
+    "data": {
+      "id": "07b1b07b-b8af-42b1-9951-bf84150b0c80",
+      "category": "PAYMENT_ACCESS",
+      "subject": "Paguei e o curso não liberou",
+      "status": "ANSWERED",
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "updatedAt": "2026-01-01T12:00:00.000Z",
+      "lastMessageAt": "2026-01-01T12:00:00.000Z",
+      "closedAt": null,
+      "messages": [
+        {
+          "id": "8f7a1b8a-a900-4890-8f16-f30ee570d0f1",
+          "fromStaff": false,
+          "body": "Paguei ontem e ainda não consigo acessar.",
+          "createdAt": "2026-01-01T12:00:00.000Z"
+        },
+        {
+          "id": "a251e3f0-191e-45a5-9bf3-a1218d732aca",
+          "fromStaff": true,
+          "body": "Já verificamos e liberamos o seu acesso.",
+          "createdAt": "2026-01-01T12:00:00.000Z"
+        }
+      ]
+    },
+    "meta": {}
+  },
+  "supportAdminList": {
+    "success": true,
+    "message": "Pedidos de suporte",
+    "data": [
+      {
+        "id": "07b1b07b-b8af-42b1-9951-bf84150b0c80",
+        "category": "PAYMENT_ACCESS",
+        "subject": "Paguei e o curso não liberou",
+        "status": "ANSWERED",
+        "createdAt": "2026-01-01T12:00:00.000Z",
+        "updatedAt": "2026-01-01T12:00:00.000Z",
+        "lastMessageAt": "2026-01-01T12:00:00.000Z",
+        "closedAt": null,
+        "student": {
+          "id": "85567ff1-d4ff-4258-830b-fa913326a576",
+          "name": "Pessoa STUDENT",
+          "email": "aluno@exemplo.com.br"
+        }
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "pageSize": 20,
+      "total": 1,
+      "totalPages": 1
+    }
+  },
+  "supportAdmin": {
+    "success": true,
+    "message": "Pedido de suporte",
+    "data": {
+      "id": "07b1b07b-b8af-42b1-9951-bf84150b0c80",
+      "category": "PAYMENT_ACCESS",
+      "subject": "Paguei e o curso não liberou",
+      "status": "ANSWERED",
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "updatedAt": "2026-01-01T12:00:00.000Z",
+      "lastMessageAt": "2026-01-01T12:00:00.000Z",
+      "closedAt": null,
+      "student": {
+        "id": "85567ff1-d4ff-4258-830b-fa913326a576",
+        "name": "Pessoa STUDENT",
+        "email": "aluno@exemplo.com.br"
+      },
+      "messages": [
+        {
+          "id": "8f7a1b8a-a900-4890-8f16-f30ee570d0f1",
+          "fromStaff": false,
+          "body": "Paguei ontem e ainda não consigo acessar.",
+          "createdAt": "2026-01-01T12:00:00.000Z"
+        },
+        {
+          "id": "a251e3f0-191e-45a5-9bf3-a1218d732aca",
+          "fromStaff": true,
+          "body": "Já verificamos e liberamos o seu acesso.",
+          "createdAt": "2026-01-01T12:00:00.000Z"
+        }
+      ]
+    },
+    "meta": {}
+  },
+  "supportAdminClosed": {
+    "success": true,
+    "message": "Pedido de suporte",
+    "data": {
+      "id": "2ac651e2-e665-416d-9b47-c25fe08dbad5",
+      "category": "CERTIFICATE",
+      "subject": "Dúvida sobre o certificado",
+      "status": "CLOSED",
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "updatedAt": "2026-01-01T12:00:00.000Z",
+      "lastMessageAt": "2026-01-01T12:00:00.000Z",
+      "closedAt": "2026-01-01T12:00:00.000Z",
+      "student": {
+        "id": "85567ff1-d4ff-4258-830b-fa913326a576",
+        "name": "Pessoa STUDENT",
+        "email": "aluno@exemplo.com.br"
+      },
+      "messages": [
+        {
+          "id": "8d3a8786-ffe4-4b99-80b4-a9d66bf18f53",
+          "fromStaff": false,
+          "body": "Como emito o meu certificado?",
+          "createdAt": "2026-01-01T12:00:00.000Z"
+        }
+      ]
+    },
+    "meta": {}
+  },
+  "dashboard": {
+    "success": true,
+    "message": "Painel",
+    "data": {
+      "generatedAt": "2026-01-01T12:00:00.000Z",
+      "students": {
+        "total": 12,
+        "active": 10,
+        "newLast30Days": 3
+      },
+      "courses": {
+        "total": 3,
+        "published": 2,
+        "draft": 1,
+        "archived": 0
+      },
+      "enrollments": {
+        "total": 9,
+        "active": 8,
+        "newLast30Days": 4
+      },
+      "sales": {
+        "paidOrders": 7,
+        "revenueCents": 137893,
+        "last30DaysOrders": 4,
+        "last30DaysCents": 78796,
+        "refundedOrders": 1,
+        "refundedCents": 19699
+      },
+      "pendingPayments": {
+        "orders": 2,
+        "cents": 39398
+      },
+      "certificates": {
+        "issued": 3,
+        "revoked": 1
+      },
+      "topCourses": [
+        {
+          "courseId": "9099cbfc-537c-495e-a463-db7b2128d6ee",
+          "slug": "projetista-ftth",
+          "title": "Projetista FTTH",
+          "sales": 5,
+          "revenueCents": 98495
+        }
+      ],
+      "supportTickets": {
+        "open": 0
+      }
+    },
+    "meta": {}
+  },
+  "report": {
+    "success": true,
+    "message": "Relatório de vendas",
+    "data": {
+      "from": "2026-01-01",
+      "to": "2026-01-31",
+      "group": "day",
+      "rows": [],
+      "totals": {
+        "paidOrders": 0,
+        "revenueCents": 0,
+        "refundedOrders": 0,
+        "refundedCents": 0
+      },
+      "topCourses": []
+    },
+    "meta": {}
+  },
+  "audit": {
+    "success": true,
+    "message": "Trilha de auditoria",
+    "data": [
+      {
+        "id": "a1",
+        "actorUserId": "35729302-a1e8-4323-a848-d3c84e348889",
+        "action": "catalog.course_published",
+        "entityType": "course",
+        "entityId": "9099cbfc-537c-495e-a463-db7b2128d6ee",
+        "metadata": {
+          "slug": "projetista-ftth"
+        },
+        "ip": "203.0.113.7",
+        "createdAt": "2026-01-01T12:00:00.000Z"
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "pageSize": 50,
+      "total": 1,
+      "totalPages": 1
+    }
+  },
+  "validation": {
+    "success": false,
+    "message": "Dados inválidos. Corrija os campos indicados.",
+    "data": null,
+    "meta": {
+      "code": "VALIDATION_ERROR",
+      "errors": {
+        "category": "Use um destes valores: PRE_SALE, PAYMENT_ACCESS, CERTIFICATE, PRIVACY, OTHER.",
+        "subject": "Informe ao menos 3 caracteres.",
+        "message": "Informe ao menos 2 caracteres."
+      },
+      "requestId": "req-44"
+    }
+  },
+  "studentForbidden": {
+    "success": false,
+    "message": "Você não tem permissão para esta ação.",
+    "data": null,
+    "meta": {
+      "code": "FORBIDDEN",
+      "requestId": "req-45"
+    }
+  }
+}
