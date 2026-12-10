@@ -10,7 +10,7 @@ Cada etapa só começa após autorização explícita. O detalhe do que cada uma
 | 5 | Autenticação e usuários | Em parte: Argon2 real, repositórios Prisma, Express e SMTP não executados |
 | 6 | Cursos e progresso | Em parte: sem vídeo nem arquivos |
 | 7 | Avaliações | Em parte: repositório Prisma e Express não executados |
-| 8 | Pagamentos e matrículas | Em parte: Inter PIX nunca executado contra o Inter; sem boleto nem cartão |
+| 8 | Pagamentos e matrículas | Em parte: Mercado Pago PIX escrito e testado só com simulação (nunca executado contra o Mercado Pago); Inter sem uso; sem boleto nem cartão |
 | 9 | Certificados | Em parte: sem textos oficiais, assinatura nem carimbo |
 | 10 | Frontend da Academy | Em parte: sem vídeo e anexos; só Chrome; não testada contra a API real |
 | 11 | Painel administrativo | Em parte: repositórios Prisma do painel e Express não executados |

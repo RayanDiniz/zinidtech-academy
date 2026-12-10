@@ -22,8 +22,8 @@ export async function who(h: Harness, role: 'ADMIN' | 'STUDENT', email: string) 
   return { id: u.id, token: data(r).accessToken as string };
 }
 
-export async function setup() {
-  const h = harness();
+export async function setup(over: Parameters<typeof harness>[0] = {}) {
+  const h = harness(over);
   const cat = h.store.seedCategory();
   const admin = await who(h, 'ADMIN', 'admin@exemplo.com.br');
   const student = await who(h, 'STUDENT', 'aluno@exemplo.com.br');

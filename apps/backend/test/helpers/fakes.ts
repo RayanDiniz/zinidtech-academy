@@ -2,7 +2,7 @@ import type { Config } from '../../src/config.ts';
 import { createCore, type ApiCore } from '../../src/http/core.ts';
 import type { ApiRequest, ApiResponse } from '../../src/http/types.ts';
 import { silentLogger, type Logger } from '../../src/logger.ts';
-import type { HealthRepository, MailMessage, Mailer } from '../../src/ports.ts';
+import type { HealthRepository, MailMessage, Mailer, PaymentGateway } from '../../src/ports.ts';
 import { buildRoutes } from '../../src/routes.ts';
 import { createAuthenticator } from '../../src/modules/auth/service.ts';
 import { CpfProtector } from '../../src/security/cpf-protection.ts';
@@ -63,7 +63,7 @@ export interface Harness {
   call(method: string, path: string, opts?: Partial<ApiRequest>): Promise<ApiResponse>;
 }
 
-export function harness(over: { config?: Partial<typeof baseConfig>; mailer?: boolean; gateway?: boolean; swagger?: boolean; healthTimeoutMs?: number } = {}): Harness {
+export function harness(over: { config?: Partial<typeof baseConfig>; mailer?: boolean; gateway?: boolean; gatewayImpl?: PaymentGateway; swagger?: boolean; healthTimeoutMs?: number } = {}): Harness {
   const clock = { t: Date.UTC(2026, 0, 1, 12, 0, 0) };
   const logs: Harness['logs'] = [];
   const log: Logger = {
@@ -86,7 +86,7 @@ export function harness(over: { config?: Partial<typeof baseConfig>; mailer?: bo
   const metrics = new FakeMetrics();
   const support = new FakeSupport(authRepo);
   const gateway = new FakeGateway(() => new Date(clock.t));
-  const gateways = createGatewayRegistry(over.gateway === false ? [] : [gateway]);
+  const gateways = createGatewayRegistry(over.gateway === false ? [] : [over.gatewayImpl ?? gateway]);
   const pending: Promise<unknown>[] = [];
   const authDeps = {
     auth: authRepo,

@@ -21,7 +21,10 @@ Vitrine, administração do catálogo, preço promocional, progresso com a regra
 Uma avaliação por curso, correção no servidor por funções SQL atômicas, gabarito nunca enviado ao aluno, tentativas e prazo. Doc: [`EXAMS.md`](EXAMS.md).
 
 ## Etapa 8: pedidos, pagamentos e matrículas
-Núcleo neutro de gateway (pedidos, webhooks idempotentes, reembolso total, matrículas, liberação administrativa) e adaptador do Banco Inter só PIX. Doc: [`PAYMENTS.md`](PAYMENTS.md). Limite: o adaptador do Inter **nunca foi executado contra o Inter**; sem boleto nem cartão.
+Núcleo neutro de gateway (pedidos, webhooks idempotentes, reembolso total, matrículas, liberação administrativa) e adaptador do Banco Inter só PIX (sem uso: a API não atende MEI). Doc: [`PAYMENTS.md`](PAYMENTS.md).
+
+### Etapa 8b: adaptador do Mercado Pago (2026-12-10)
+Adaptador de PIX do Mercado Pago (cobrança, consulta, cancelamento, reembolso total, webhook com assinatura HMAC), registrado antes do Inter. Limite: **nunca foi executado contra o Mercado Pago**; precisa da validação com credenciais de teste descrita em [`PAYMENTS.md`](PAYMENTS.md). Sem cartão (exige o formulário seguro do Mercado Pago no site) e sem boleto.
 
 ## Etapa 9: certificados
 Emissão atômica em SQL, PDF com QR Code gerado no backend, validação pública, revogação. Doc: [`CERTIFICATES.md`](CERTIFICATES.md). Limite: sem textos oficiais, assinatura nem carimbo da empresa (não inventados).

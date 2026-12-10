@@ -12,6 +12,7 @@ import { createSupportRepository } from './infra/prisma/support-repositories.ts'
 import { createOrderRepository } from './infra/prisma/order-repositories.ts';
 import { createGatewayRegistry } from './payments/registry.ts';
 import { createInterFromConfig } from './payments/inter/from-config.ts';
+import { createMercadoPagoFromConfig } from './payments/mercadopago/from-config.ts';
 import { createAuditLog, createAuthRepository, createUserRepository } from './infra/prisma/auth-repositories.ts';
 import { CpfProtector } from './security/cpf-protection.ts';
 import { createAuthenticator } from './modules/auth/service.ts';
@@ -60,8 +61,13 @@ async function main(): Promise<void> {
   const catalogRepo = createCatalogRepository(prisma);
   const orderRepo = createOrderRepository(prisma);
   const supportRepo = createSupportRepository(prisma);
-  // Sem INTER_* configurado não há gateway: gerar pagamento responde 503 e webhooks, 404.
-  const gateways = createGatewayRegistry(config.inter === null ? [] : [createInterFromConfig(config.inter)]);
+  // Sem gateway configurado, gerar pagamento responde 503 e webhooks, 404. Mercado Pago vem primeiro: é o que atende PIX por padrão.
+  const gatewayList = [
+    ...(config.mercadoPago === null ? [] : [createMercadoPagoFromConfig(config.mercadoPago)]),
+    ...(config.inter === null ? [] : [createInterFromConfig(config.inter)]),
+  ];
+  const gateways = createGatewayRegistry(gatewayList);
+  if (config.mercadoPago !== null) log.info('payments.gateway_enabled', { provider: 'MERCADO_PAGO' });
   if (config.inter !== null) log.info('payments.gateway_enabled', { provider: 'INTER', env: config.inter.env });
 
   const { routes, openapi } = buildRoutes({

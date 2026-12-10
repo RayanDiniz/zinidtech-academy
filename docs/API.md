@@ -2,7 +2,7 @@
 
 Esta é a API **só da Academy** (plataforma de cursos). Ela tem banco próprio e não atende o site institucional da ZinidTech, que passou a ter API e banco próprios no repositório `zinidtech` (ver [`SEPARACAO.md`](SEPARACAO.md)).
 
-**Estado:** implementada em `apps/backend`, por etapas (ver [`ETAPAS.md`](ETAPAS.md)): base da API, autenticação e usuários, cursos e progresso, avaliações, pedidos/pagamentos/matrículas (adaptador Inter só PIX, ainda não validado no Inter), certificados, painel administrativo e suporte ao aluno. O núcleo é testado; a camada Express, o acesso ao banco via Prisma e o Argon2 **não foram executados** (ver [Limitações](#limitações)). Detalhes: segurança em [`AUTHENTICATION.md`](AUTHENTICATION.md); catálogo e progresso em [`COURSES.md`](COURSES.md); avaliações em [`EXAMS.md`](EXAMS.md); pedidos e pagamentos em [`PAYMENTS.md`](PAYMENTS.md); certificados em [`CERTIFICATES.md`](CERTIFICATES.md); painel em [`ADMIN.md`](ADMIN.md); suporte em [`SUPPORT.md`](SUPPORT.md).
+**Estado:** implementada em `apps/backend`, por etapas (ver [`ETAPAS.md`](ETAPAS.md)): base da API, autenticação e usuários, cursos e progresso, avaliações, pedidos/pagamentos/matrículas (adaptador Mercado Pago só PIX, ainda não validado no Mercado Pago), certificados, painel administrativo e suporte ao aluno. O núcleo é testado; a camada Express, o acesso ao banco via Prisma e o Argon2 **não foram executados** (ver [Limitações](#limitações)). Detalhes: segurança em [`AUTHENTICATION.md`](AUTHENTICATION.md); catálogo e progresso em [`COURSES.md`](COURSES.md); avaliações em [`EXAMS.md`](EXAMS.md); pedidos e pagamentos em [`PAYMENTS.md`](PAYMENTS.md); certificados em [`CERTIFICATES.md`](CERTIFICATES.md); painel em [`ADMIN.md`](ADMIN.md); suporte em [`SUPPORT.md`](SUPPORT.md).
 
 ## Princípios
 
@@ -111,7 +111,7 @@ Regras completas em [`EXAMS.md`](EXAMS.md). Rotas de administração exigem `ADM
 
 ### Pedidos, pagamentos e matrículas (Fase 8)
 
-Sem as variáveis `INTER_*` (nenhum gateway registrado), gerar pagamento responde 503 e o webhook 404. Com o Inter configurado, só `PIX` é atendido (`BOLETO` e `CREDIT_CARD` respondem 503); o webhook é `POST /api/v1/webhooks/payments/inter?token=<segredo>`. Veja [`PAYMENTS.md`](PAYMENTS.md).
+Sem gateway configurado, gerar pagamento responde 503 e o webhook 404. Com o Mercado Pago configurado (`MERCADOPAGO_*`), só `PIX` é atendido (`BOLETO` e `CREDIT_CARD` respondem 503); o webhook é `POST /api/v1/webhooks/payments/mercado_pago`, autenticado pela assinatura `x-signature`. O adaptador do Inter existe, mas está sem uso. Veja [`PAYMENTS.md`](PAYMENTS.md).
 
 | Rota | Quem | O que faz |
 |---|---|---|
@@ -185,6 +185,6 @@ Regras e decisões em [`SUPPORT.md`](SUPPORT.md). O aluno só enxerga os própri
 - Limite de requisições em memória (por instância).
 - Os repositórios Prisma (autenticação, catálogo, avaliações, pedidos, certificados, painel e suporte) **não foram executados**; veja o "o que não foi verificado" de cada documento.
 - O Argon2 (pacote `argon2`) **não foi executado**.
-- O adaptador do Inter (PIX) **nunca foi executado contra o Inter**; veja [`PAYMENTS.md`](PAYMENTS.md#o-que-não-foi-verificado).
+- O adaptador do Mercado Pago (PIX) **nunca foi executado contra o Mercado Pago** (e o do Inter, sem uso, nunca contra o Inter); veja [`PAYMENTS.md`](PAYMENTS.md#o-que-não-foi-verificado).
 - Vídeo privado e armazenamento de arquivos **não estão integrados**: não há reprodução nem download.
 - Suporte: o aluno não recebe e-mail quando a equipe responde; não há chatbot (ver [`SUPPORT.md`](SUPPORT.md)).

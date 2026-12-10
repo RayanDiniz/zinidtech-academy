@@ -4,7 +4,7 @@ Plataforma de cursos da **ZinidTech**: aplicação do aluno, painel administrati
 
 Este repositório é **só da Academy**. A estratégia, a documentação geral, a marca e o site institucional da ZinidTech ficam no repositório `zinidtech`, com API e banco próprios (ver [`docs/SEPARACAO.md`](docs/SEPARACAO.md)).
 
-> **Status:** etapas 1 a 11 entregues, quase todas **em parte**, mais a separação e o suporte ao aluno. O banco de dados e o núcleo da API são testados (PostgreSQL 16 real); a camada Express, o Prisma Client, o SMTP, o Argon2 e o Docker **ainda não foram executados**, e o adaptador do Banco Inter (PIX) nunca foi executado contra o Inter. Detalhes em [`docs/ETAPAS.md`](docs/ETAPAS.md).
+> **Status:** etapas 1 a 11 entregues, quase todas **em parte**, mais a separação e o suporte ao aluno. O banco de dados e o núcleo da API são testados (PostgreSQL 16 real); a camada Express, o Prisma Client, o SMTP, o Argon2 e o Docker **ainda não foram executados**, e o adaptador do Mercado Pago (PIX) nunca foi executado contra o Mercado Pago. Detalhes em [`docs/ETAPAS.md`](docs/ETAPAS.md).
 
 ## Componentes
 

@@ -78,9 +78,9 @@ export function paymentWebhookRoutes(deps: OrdersDeps): Route[] {
         description:
           'Não é chamada por navegadores. A autenticidade é conferida pelo adaptador do gateway; notificação sem autenticidade é recusada (401) e **não** é gravada. ' +
           'O corpo **não decide nada**: o estado do pagamento é consultado diretamente no gateway, e só essa consulta confirma o pagamento e libera a matrícula. ' +
-          'Idempotente por provedor + id do evento. No Inter a autenticidade é um segredo na URL (`?token=`), pois o Inter não assina as notificações. Provedor sem gateway configurado responde 404.',
+          'Idempotente por provedor + id do evento. No Mercado Pago a autenticidade é a assinatura HMAC do cabeçalho `x-signature` (segredo do painel da aplicação). No Inter é um segredo na URL (`?token=`), pois o Inter não assina as notificações. Provedor sem gateway configurado responde 404.',
         tags: ['Pedidos e pagamentos'],
-        parameters: [{ name: 'provider', in: 'path', description: 'Provedor (ex.: inter)', required: true, schema: { type: 'string' } }],
+        parameters: [{ name: 'provider', in: 'path', description: 'Provedor (ex.: mercado_pago, inter)', required: true, schema: { type: 'string' } }],
         responses: [{ status: 200, description: 'Recebida (processada, ignorada ou repetida)' }, { status: 401, description: 'Autenticidade não comprovada' }, { status: 404, description: 'Provedor não configurado' }, { status: 502, description: 'Não foi possível consultar o gateway; o gateway deve reenviar' }],
       },
       handler: async (r, c) => ({ body: ok(await svc.receiveWebhook(deps, c.params.provider ?? '', { headers: r.headers, query: r.query, rawBody: r.rawBody ?? '', body: r.body }), 'Notificação recebida') }),

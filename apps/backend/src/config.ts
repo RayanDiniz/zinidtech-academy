@@ -40,6 +40,11 @@ const envSchema = z.object({
   INTER_PIX_KEY: opt(z.string()),
   INTER_ACCOUNT: opt(z.string()),
   INTER_WEBHOOK_TOKEN: opt(z.string().min(32, 'deve ter ao menos 32 caracteres')),
+  // Mercado Pago (PIX). Opcional: sem as duas primeiras, o gateway não é registrado.
+  MERCADOPAGO_ACCESS_TOKEN: opt(z.string().min(20, 'parece curto demais para um access token')),
+  MERCADOPAGO_WEBHOOK_SECRET: opt(z.string().min(16, 'parece curto demais para a assinatura do webhook')),
+  /** Endereço público https da API (sem caminho). Opcional: sem ele, configure a URL do webhook no painel do Mercado Pago. */
+  MERCADOPAGO_NOTIFICATION_BASE_URL: opt(z.string().url().refine((u) => u.startsWith('https://'), 'deve começar com https://')),
   LOG_LEVEL: withDefault(z.enum(['debug', 'info', 'warn', 'error', 'silent']), 'info'),
   SWAGGER_ENABLED: opt(bool),
 
@@ -82,6 +87,8 @@ export interface Config {
   bodyLimitKb: number;
   orderTtlHours: number;
   /** Banco Inter (PIX); null quando não configurado. Caminhos dos arquivos, nunca o conteúdo. */
+  /** Mercado Pago (PIX); null quando não configurado. */
+  mercadoPago: { accessToken: string; webhookSecret: string; notificationBaseUrl: string | null } | null;
   inter: { env: 'sandbox' | 'production'; clientId: string; clientSecret: string; certFile: string; keyFile: string; pixKey: string; account: string | null; webhookToken: string } | null;
   logLevel: LogLevel;
   swaggerEnabled: boolean;
@@ -164,6 +171,12 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
   if (interMissing.length > 0 && interMissing.length < Object.keys(interVars).length) {
     problems.push(`Banco Inter: faltam ${interMissing.join(', ')} (defina todas as variáveis INTER_* ou nenhuma)`);
   }
+  if ((e.MERCADOPAGO_ACCESS_TOKEN === undefined) !== (e.MERCADOPAGO_WEBHOOK_SECRET === undefined)) {
+    problems.push('Mercado Pago: defina MERCADOPAGO_ACCESS_TOKEN e MERCADOPAGO_WEBHOOK_SECRET juntos');
+  }
+  if (e.MERCADOPAGO_NOTIFICATION_BASE_URL !== undefined && e.MERCADOPAGO_ACCESS_TOKEN === undefined) {
+    problems.push('Mercado Pago: MERCADOPAGO_NOTIFICATION_BASE_URL só vale com MERCADOPAGO_ACCESS_TOKEN');
+  }
   if (problems.length > 0) throw new ConfigError(problems);
 
   const smtp: Config['smtp'] =
@@ -185,6 +198,10 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     trustProxy: e.TRUST_PROXY,
     bodyLimitKb: e.BODY_LIMIT_KB,
     orderTtlHours: e.ORDER_TTL_HOURS,
+    mercadoPago:
+      e.MERCADOPAGO_ACCESS_TOKEN !== undefined && e.MERCADOPAGO_WEBHOOK_SECRET !== undefined
+        ? { accessToken: e.MERCADOPAGO_ACCESS_TOKEN, webhookSecret: e.MERCADOPAGO_WEBHOOK_SECRET, notificationBaseUrl: e.MERCADOPAGO_NOTIFICATION_BASE_URL?.replace(/\/+$/, '') ?? null }
+        : null,
     inter:
       interMissing.length > 0
         ? null
