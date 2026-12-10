@@ -50,11 +50,24 @@ describe('loadConfig', () => {
     assert.throws(() => loadConfig({ ...base, CORS_ALLOWED_ORIGINS: 'ftp://x.com' }), /origem inválida/);
   });
 
+  const prod = { ...base, NODE_ENV: 'production', TRUST_PROXY: '1', SMTP_HOST: 'smtp.exemplo.com', SUPPORT_TO: 'equipe@exemplo.com' };
   it('em produção exige https e desliga o Swagger por padrão', () => {
-    assert.throws(() => loadConfig({ ...base, NODE_ENV: 'production', ACADEMY_URL: 'http://cursos.zinidtech.com.br' }), /https/);
-    const c = loadConfig({ ...base, NODE_ENV: 'production' });
+    assert.throws(() => loadConfig({ ...prod, ACADEMY_URL: 'http://cursos.zinidtech.com.br' }), /https/);
+    const c = loadConfig(prod);
     assert.equal(c.swaggerEnabled, false);
-    assert.equal(loadConfig({ ...base, NODE_ENV: 'production', SWAGGER_ENABLED: 'true' }).swaggerEnabled, true);
+    assert.equal(c.trustProxy, 1);
+    assert.equal(loadConfig({ ...prod, SWAGGER_ENABLED: 'true' }).swaggerEnabled, true);
+  });
+  it('em produção exige TRUST_PROXY explícito (inclusive 0), SMTP e origens https', () => {
+    const { TRUST_PROXY: _t, ...semProxy } = prod;
+    assert.throws(() => loadConfig(semProxy), /TRUST_PROXY/);
+    assert.throws(() => loadConfig({ ...prod, TRUST_PROXY: '' }), /TRUST_PROXY/);
+    assert.equal(loadConfig({ ...prod, TRUST_PROXY: '0' }).trustProxy, 0);
+    const { SMTP_HOST: _s, SUPPORT_TO: _u, ...semSmtp } = prod;
+    assert.throws(() => loadConfig(semSmtp), /SMTP_HOST/);
+    assert.throws(() => loadConfig({ ...prod, CORS_ALLOWED_ORIGINS: 'http://app.exemplo.com' }), /https/);
+    // Fora de produção nada disso é exigido.
+    assert.equal(loadConfig(base).trustProxy, 0);
   });
 
   it('SMTP exige destinatário e usuário/senha juntos', () => {

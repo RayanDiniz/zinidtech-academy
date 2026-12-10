@@ -105,6 +105,7 @@ describe('geração completa', () => {
   it('robots: libera o público e esconde conta e painel', async () => {
     const r = await readFile(join(out, 'robots.txt'), 'utf8');
     assert.match(r, /Disallow: \/painel/);
+    assert.match(r, /Disallow: \/admin/);
     assert.match(r, /Allow: \//);
   });
   it('o JavaScript gerado é válido e os módulos carregam (sem DOM) na ordem das dependências', async () => {

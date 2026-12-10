@@ -157,6 +157,14 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
   const production = e.NODE_ENV === 'production';
   if (production) {
     if (!e.ACADEMY_URL.startsWith('https://')) problems.push('ACADEMY_URL: em produção deve usar https');
+    // Atrás de um proxy reverso, sem TRUST_PROXY=1 todos os usuários parecem ter o IP do proxy e dividem o mesmo limite de tentativas
+    // (login e suporte). Com TRUST_PROXY=1 e a API exposta direto, o IP poderia ser forjado. Por isso a escolha é explícita.
+    if (env.TRUST_PROXY === undefined || env.TRUST_PROXY.trim() === '') {
+      problems.push('TRUST_PROXY: em produção defina explicitamente (1 atrás de um proxy reverso; 0 só se a API receber conexões direto da internet)');
+    }
+    if (extraOrigins.some((o) => !o.startsWith('https://'))) problems.push('CORS_ALLOWED_ORIGINS: em produção todas as origens devem usar https');
+    // Sem e-mail, ninguém consegue confirmar a conta nem recuperar a senha.
+    if (e.SMTP_HOST === undefined) problems.push('SMTP_HOST: em produção é obrigatório (confirmação de e-mail e recuperação de senha dependem dele)');
   }
   if (e.SMTP_HOST !== undefined && e.SUPPORT_TO === undefined) {
     problems.push('SUPPORT_TO: obrigatório quando SMTP_HOST está definido (e-mail da equipe que recebe os pedidos de suporte)');

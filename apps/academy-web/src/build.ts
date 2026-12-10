@@ -139,7 +139,7 @@ export async function buildAcademy(cfg: AcademyConfig, paths: BuildPaths): Promi
     outDir,
     'robots.txt',
     cfg.allowIndexing
-      ? `User-agent: *\nDisallow: /painel\nDisallow: /entrar\nDisallow: /cadastrar\nDisallow: /confirmar-email\nDisallow: /redefinir-senha\nAllow: /\n`
+      ? `User-agent: *\nDisallow: /painel\nDisallow: /admin\nDisallow: /entrar\nDisallow: /cadastrar\nDisallow: /confirmar-email\nDisallow: /redefinir-senha\nAllow: /\n`
       : `User-agent: *\nDisallow: /\n`,
   );
 

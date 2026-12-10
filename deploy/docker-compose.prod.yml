@@ -1,0 +1,102 @@
+# Produção da ZinidTech Academy (VPS única com Docker). NÃO foi executado: o ambiente de desenvolvimento não tinha
+# Docker em funcionamento. Valide a sintaxe com `docker compose -f deploy/docker-compose.prod.yml --env-file .env config`
+# e siga docs/DEPLOYMENT.md. Contexto de build: a raiz do repositório.
+name: zinidtech-academy-prod
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-zinidtech_academy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: ${POSTGRES_DB:-zinidtech_academy}
+    # Sem "ports": o banco só é alcançável pelos containers desta rede, nunca pela internet.
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: [interna]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-zinidtech_academy} -d ${POSTGRES_DB:-zinidtech_academy}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Aplica as migrações e termina. A API só sobe depois que ele conclui.
+  migrate:
+    build:
+      context: ..
+      dockerfile: apps/backend/Dockerfile
+      args:
+        REQUIRE_LOCKFILE: "1"
+    restart: "no"
+    command: ["npx", "prisma", "migrate", "deploy", "--schema", "apps/backend/prisma/schema.prisma"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-zinidtech_academy}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-zinidtech_academy}?schema=public
+    networks: [interna]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ..
+      dockerfile: apps/backend/Dockerfile
+      args:
+        REQUIRE_LOCKFILE: "1"
+    restart: unless-stopped
+    logging: *logging
+    # Todas as variáveis da API (segredos incluídos) vêm do .env do servidor; veja deploy/env.production.example.
+    env_file: ../.env
+    environment:
+      NODE_ENV: production
+      API_PORT: "3000"
+      DATABASE_URL: postgresql://${POSTGRES_USER:-zinidtech_academy}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-zinidtech_academy}?schema=public
+    # Sem "ports": só o proxy (rede interna) fala com a API.
+    networks: [interna]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    mem_limit: 1g
+
+  # Caddy: HTTPS automático, serve a Academy (estática) e encaminha a API.
+  proxy:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.proxy
+      args:
+        ACADEMY_URL: https://${ACADEMY_DOMAIN:?defina ACADEMY_DOMAIN no .env}
+        API_URL: https://${API_DOMAIN:?defina API_DOMAIN no .env}
+        CORPORATE_URL: ${CORPORATE_URL:-https://zinidtech.com.br}
+        ALLOW_INDEXING: ${ALLOW_INDEXING:-}
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      ACADEMY_DOMAIN: ${ACADEMY_DOMAIN}
+      API_DOMAIN: ${API_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?defina ACME_EMAIL no .env (aviso de vencimento de certificado)}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [interna]
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  interna:
+
+volumes:
+  postgres-data:
+  caddy-data:
+  caddy-config:

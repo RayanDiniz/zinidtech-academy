@@ -40,8 +40,16 @@ A Academy passou a ter repositório, API e banco próprios, sem nada do instituc
 
 Verificado ao fechar esta etapa, neste ambiente: suíte do backend com PostgreSQL real, 491 testes, 0 falhas; suíte da Academy, 189 testes, 0 falhas; verificação de tipos sem erros nos dois; 22 de 22 verificações em Chrome real do suporte.
 
+## Etapa 12: segurança, testes e implantação (2026-12-10, em parte)
+Revisão de segurança, configuração de produção mais rígida (a API recusa subir sem `TRUST_PROXY` explícito, sem origens `https` ou sem SMTP), pasta `deploy/` (Docker Compose de produção, proxy Caddy com TLS, backup com verificação, teste de restauração, limpeza de tokens e sessões), manual de implantação e documentos [`SECURITY.md`](SECURITY.md) e [`LGPD.md`](LGPD.md).
+
+Verificado, neste ambiente: suíte do backend com PostgreSQL real, 546 testes, 0 falhas; suíte da Academy, 189, 0 falhas; verificação de tipos sem erros nos dois; testes do conversor de cabeçalhos do Caddy, 2 de 2; backup, restauração e manutenção executados contra um PostgreSQL local, inclusive os casos de falha.
+
+**Não verificado:** construção das imagens Docker, subida do compose, Caddy, Express/Prisma/Argon2/SMTP em execução real, Mercado Pago real, `npm audit`. **Faltam:** `package-lock.json` (gerar com rede), texto da política de privacidade e dos termos (da empresa), exportação e exclusão de dados do titular (não existem), monitoramento. Ver [`DEPLOYMENT.md`](DEPLOYMENT.md).
+
+Cobertura dos itens de teste pedidos para a fase (cadastro, login, permissões, matrículas, webhooks, expiração de acesso, progresso, avaliações, certificados, QR, revogação): vêm das suítes das etapas anteriores, sem teste novo nesta fase. **Responsividade** só foi vista em Chrome real, em tamanho de celular, nas telas do suporte; não há teste automatizado de responsividade.
+
 ## Próximas etapas (não iniciadas)
-- Etapa 12: segurança, testes e implantação (precisa de autorização).
-- Adaptador do Mercado Pago (precisa de autorização).
+- Cartão no Mercado Pago pelo formulário seguro dele (precisa de autorização).
 - Chatbot de perguntas frequentes, opcional (ver [`SUPPORT.md`](SUPPORT.md)).
 - Pendências conhecidas: provedor de vídeo e arquivos, e-mail transacional, hospedagem, textos de privacidade e da empresa, anti-robô no cadastro, e a primeira execução real de Express, Prisma, Argon2, SMTP e Docker.

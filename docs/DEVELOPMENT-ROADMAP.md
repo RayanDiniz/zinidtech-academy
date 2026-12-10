@@ -15,7 +15,7 @@ Cada etapa só começa após autorização explícita. O detalhe do que cada uma
 | 10 | Frontend da Academy | Em parte: sem vídeo e anexos; só Chrome; não testada contra a API real |
 | 11 | Painel administrativo | Em parte: repositórios Prisma do painel e Express não executados |
 | Separação + suporte | Repositório próprio, API e banco só da Academy, suporte ao aluno | Concluída; repositório Prisma do suporte e Express não executados |
-| 12 | Segurança, testes e implantação | Pendente |
+| 12 | Segurança, testes e implantação | Em parte: revisão de segurança, `deploy/` (compose, proxy, backup, restauração e manutenção testados contra PostgreSQL), manual, SECURITY.md e LGPD.md. Docker, Caddy e e-mail nunca rodaram; sem `package-lock.json`; sem texto de política de privacidade; sem exportação/exclusão de dados do titular |
 
 (A etapa 3, site institucional, pertence ao repositório `zinidtech`.)
 

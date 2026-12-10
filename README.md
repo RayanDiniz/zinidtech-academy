@@ -32,6 +32,7 @@ Os domínios são planejados; este repositório não assume que estejam registra
 - [Painel administrativo](docs/ADMIN.md)
 - [Suporte ao aluno](docs/SUPPORT.md)
 - [Instalação](docs/INSTALLATION.md) e [Implantação](docs/DEPLOYMENT.md)
+- [Segurança](docs/SECURITY.md) e [LGPD](docs/LGPD.md)
 
 ## Início rápido (infraestrutura local)
 
