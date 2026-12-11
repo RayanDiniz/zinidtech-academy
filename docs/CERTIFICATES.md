@@ -55,6 +55,6 @@ Somente administrador, com motivo (3 a 200 caracteres), registrada em `certifica
 
 ## O que não foi verificado
 
-- O repositório Prisma de certificados (`certificate-repositories.ts`) **não foi executado**; o SQL bruto que ele usa é extraído e executado num banco real por `test/db/prisma-raw-sql.test.ts`, mas a camada Prisma em si não.
-- Express, Docker, `prisma migrate deploy` e envio de e-mail seguem não executados neste ambiente.
+- O repositório Prisma de certificados (`certificate-repositories.ts`) foi exercitado em 2026-12-11 pela API real (emissão, PDF, validação pública, revogação); o SQL bruto que ele usa é extraído e executado num banco real por `test/db/prisma-raw-sql.test.ts`, mas a camada Prisma em si não.
+- Docker e envio de e-mail por provedor real seguem não executados.
 - O PDF não foi aberto em leitores de terceiros além de poppler e qpdf.

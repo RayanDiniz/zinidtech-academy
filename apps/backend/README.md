@@ -17,12 +17,12 @@ API REST **só da Academy** (`cursos.zinidtech.com.br/api`, no mesmo domínio da
 | Catálogo e progresso: preço/promoção, regra dos 80%, acesso por matrícula, administração (37 testes de rotas + 17 de banco, com concorrência) | testado (com repositório em memória) |
 | Autenticação e usuários: JWT, rotação de refresh, bloqueio, recuperação de senha, RBAC, CPF protegido (20 testes de primitivas + 39 de fluxos) | testado (com repositório em memória e hasher falso) |
 | Regras do contato idênticas às do navegador | testado (comparação direta com `validation.js`) |
-| Checagem de tipos | passou, **com stubs** no lugar de Express, Helmet, Swagger UI, Nodemailer e Prisma Client (não instalados no ambiente) |
-| Camada Express (`src/app.ts`) e seus testes (`test/express/`) | **não executados** |
-| Prisma Client / repositórios (`src/infra/prisma`, inclusive `auth-repositories.ts` e `catalog-repositories.ts` e `exam-repositories.ts` e `order-repositories.ts`) | **não executados** (conferidos só contra o `schema.prisma`; as funções SQL que eles chamam foram testadas) |
-| Argon2id real (`src/infra/argon2-hasher.ts`) e script `create-admin` | **não executados** (pacote `argon2` não instalado no ambiente) |
-| `prisma validate` / `generate` / `migrate deploy` | **não executados** |
-| Envio de e-mail (SMTP) | **não executado** |
+| Checagem de tipos | passou com as dependências reais instaladas (2026-12-11) |
+| Camada Express (`src/app.ts`) e seus testes (`test/express/`) | testada (2026-12-11, dependências reais) |
+| Prisma 7 / repositórios (`src/infra/prisma`) | executados em 2026-12-11 contra PostgreSQL 16 local: fluxo completo de 41 verificações pela API real (catálogo, prova, pedido, matrícula, progresso, certificado, suporte, painel). Sem teste automatizado versionado desse fluxo |
+| Argon2id real e script `create-admin` | executados (2026-12-11): administrador criado com senha Argon2id e login pela API |
+| `prisma validate` / `generate` / `migrate deploy` | executados (Prisma 7.10.1, 8 migrações) |
+| Envio de e-mail (SMTP) | testado só contra um servidor SMTP falso; **nunca com um provedor real** |
 | `Dockerfile` e perfil `api` do compose | **não construídos**; o `docker-compose.yml` foi só validado sintaticamente |
 
 ## Comandos

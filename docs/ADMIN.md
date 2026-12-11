@@ -2,7 +2,7 @@
 
 Administração da plataforma de cursos. Disponível só para os papéis `ADMIN` e `SUPER_ADMIN`. A administração do conteúdo do **site institucional** (serviços, mensagens de contato, configurações do site) **não faz parte deste painel**: saiu daqui na separação dos repositórios e passou para o sistema institucional, no repositório `zinidtech` (ver [`SEPARACAO.md`](SEPARACAO.md)). O atendimento ao aluno entrou: [`SUPPORT.md`](SUPPORT.md).
 
-**Status: concluída em parte.** Tudo o que está descrito abaixo existe e foi testado, mas não foi executado contra o Express, o Prisma Client e o PostgreSQL ligados entre si (ver "O que não foi verificado").
+**Status: concluída em parte.** Tudo o que está descrito abaixo existe e foi testado, e as telas e rotas foram exercitadas em 2026-12-11 com o Express, o Prisma 7 e o PostgreSQL ligados entre si (painel, pedidos, cursos, alunos e auditoria abrem em Chrome real). Reembolso real e Mercado Pago real seguem não validados (ver "O que não foi verificado").
 
 ## Onde fica e por quê
 

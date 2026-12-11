@@ -6,7 +6,7 @@
  *
  * Opcional: ADMIN_ROLE (SUPER_ADMIN | ADMIN | INSTRUCTOR; padrão SUPER_ADMIN).
  * A senha vem do ambiente (não de argumento de linha de comando) para não ficar no histórico do shell.
- * Ainda não foi executado contra um PostgreSQL via Prisma neste ambiente de desenvolvimento.
+ * Executado em 2026-12-11 contra um PostgreSQL local (Prisma 7 e Argon2 reais).
  */
 import { ConfigError, loadConfig } from '../src/config.ts';
 import { createArgon2Hasher } from '../src/infra/argon2-hasher.ts';

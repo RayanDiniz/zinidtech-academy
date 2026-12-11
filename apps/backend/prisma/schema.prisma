@@ -4,9 +4,8 @@
 // tabelas, colunas e relações para o Prisma Client. Regras que o Prisma não expressa (CHECK,
 // índices parciais, FKs compostas, gatilhos) ficam só na migração SQL.
 //
-// ATENÇÃO: este schema NÃO foi validado com a CLI do Prisma (indisponível no ambiente de
-// desenvolvimento da Fase 4). A paridade com o banco é conferida por teste próprio
-// (test/db/schema-parity.test.ts). Rode `npx prisma validate` e `npx prisma migrate diff` localmente.
+// Validado com a CLI do Prisma 7 (validate, generate, migrate deploy) em 2026-12-11. Diferença conhecida: as chaves
+// estrangeiras das migrações usam ON UPDATE NO ACTION e o Prisma assume CASCADE (sem efeito, os ids não mudam).
 
 generator client {
   provider = "prisma-client-js"

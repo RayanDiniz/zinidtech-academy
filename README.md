@@ -4,7 +4,7 @@ Plataforma de cursos da **ZinidTech**: aplicação do aluno, painel administrati
 
 Este repositório é **só da Academy**. A estratégia, a documentação geral, a marca e o site institucional da ZinidTech ficam no repositório `zinidtech`, com API e banco próprios (ver [`docs/SEPARACAO.md`](docs/SEPARACAO.md)).
 
-> **Status:** etapas 1 a 11 entregues, quase todas **em parte**, mais a separação e o suporte ao aluno. O banco de dados e o núcleo da API são testados (PostgreSQL 16 real); a camada Express, o Prisma Client, o SMTP, o Argon2 e o Docker **ainda não foram executados**, e o adaptador do Mercado Pago (PIX) nunca foi executado contra o Mercado Pago. Detalhes em [`docs/ETAPAS.md`](docs/ETAPAS.md).
+> **Status:** etapas 1 a 11 entregues, quase todas **em parte**, mais a separação e o suporte ao aluno. Em 2026-12-11 (ver [`docs/REVISAO.md`](docs/REVISAO.md)): 557 testes do backend e 189 da Academy passam, e o fluxo completo (curso, prova, matrícula, certificado, suporte, painel) foi exercitado com a API real (Express, Prisma 7, Argon2, PostgreSQL 16) e a Academy em Chrome real. **Nunca executados:** Docker/Caddy, o envio de e-mail por um provedor real e o Mercado Pago real (o adaptador PIX só foi testado com simulação). Detalhes em [`docs/ETAPAS.md`](docs/ETAPAS.md).
 
 ## Componentes
 
@@ -32,7 +32,7 @@ Os domínios são planejados; este repositório não assume que estejam registra
 - [Painel administrativo](docs/ADMIN.md)
 - [Suporte ao aluno](docs/SUPPORT.md)
 - [Instalação](docs/INSTALLATION.md) e [Implantação](docs/DEPLOYMENT.md)
-- [Segurança](docs/SECURITY.md) e [LGPD](docs/LGPD.md)
+- [Segurança](docs/SECURITY.md), [LGPD](docs/LGPD.md) e [Revisão geral](docs/REVISAO.md)
 
 ## Início rápido (infraestrutura local)
 

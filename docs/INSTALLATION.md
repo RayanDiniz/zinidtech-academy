@@ -71,7 +71,7 @@ Pelo Docker (perfil `api`, migra e sobe a API): `npm run docker:api`.
 
 Testes de banco: exigem um PostgreSQL acessível pelas variáveis padrão `PGHOST`, `PGPORT`, `PGUSER` (e `PGPASSWORD`), com permissão de criar bancos temporários, e o cliente `psql` no PATH. Por exemplo, com o PostgreSQL do `docker compose up`: `PGHOST=127.0.0.1 PGPORT=5432 PGUSER=zinidtech_academy PGPASSWORD=<sua senha> npm run backend:test`. Sem isso, os testes de banco são **pulados** (e aparecem como pulados no relatório).
 
-**Primeira execução:** a API foi escrita sem acesso à rede, então `npm install` (inclusive o pacote nativo `argon2`), `prisma generate`, `prisma validate`, os testes da camada Express e o `docker build` **nunca rodaram**. Rode nesta ordem e relate o primeiro erro que aparecer: `npm install`, `npm run prisma:validate -w @zinidtech/backend`, `npm run prisma:generate -w @zinidtech/backend`, `npm run backend:typecheck`, `npm run backend:test`. Versione o `package-lock.json` gerado.
+**Primeira execução:** em 2026-12-11 `npm install` (com o pacote nativo `argon2`), `prisma validate`/`generate`/`migrate deploy`, os testes da camada Express e a API real foram executados e funcionam. O `docker build` **nunca rodou**. Ordem recomendada, relate o primeiro erro que aparecer: `npm install`, `npm run prisma:validate -w @zinidtech/backend`, `npm run prisma:generate -w @zinidtech/backend`, `npm run backend:typecheck`, `npm run backend:test`.
 
 Detalhes em [`apps/backend/README.md`](../apps/backend/README.md).
 

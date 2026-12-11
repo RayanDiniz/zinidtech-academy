@@ -52,6 +52,9 @@ Cobertura dos itens de teste pedidos para a fase (cadastro, login, permissões, 
 ### Mudança de endereço da API (2026-12-11)
 A API passou de `api.zinidtech.com.br` para `cursos.zinidtech.com.br/api` (mesma origem da Academy), porque cada produto da ZinidTech terá a sua própria API e um subdomínio `api` pareceria uma API geral. Mudaram: Caddyfile (um domínio, `/api/*` vai para a API), compose de produção (sem `API_DOMAIN`), padrão de `API_URL` (mesma origem), webhook do Mercado Pago (`https://cursos.zinidtech.com.br/api/v1/webhooks/payments/mercado_pago`) e documentos. Os caminhos da API (`/api/v1/...`) não mudaram. O Caddyfile novo **não foi executado**.
 
+## Revisão geral (2026-12-11)
+Resultado e lista do que ficou para trás em [`REVISAO.md`](REVISAO.md).
+
 ## Próximas etapas (não iniciadas)
 - Cartão no Mercado Pago pelo formulário seguro dele (precisa de autorização).
 - Chatbot de perguntas frequentes, opcional (ver [`SUPPORT.md`](SUPPORT.md)).

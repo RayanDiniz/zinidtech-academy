@@ -82,7 +82,7 @@ Atenção operacional:
 
 ## O que não foi verificado
 
-- **Argon2id real:** o pacote `argon2` não estava instalado; o adaptador é código não executado. Os testes usam um hasher falso. Depois do `npm install`, valide manualmente: crie o primeiro administrador com `create-admin` e faça login pela API; `npm run backend:test` **não** cobre o adaptador.
+- **Argon2id real:** os testes automatizados usam um hasher falso; `npm run backend:test` **não** cobre o adaptador. Ele foi validado à mão em 2026-12-11: `create-admin` gravou a senha em Argon2id e o login pela API funcionou (senha certa aceita, errada recusada).
 - **Repositórios Prisma de autenticação:** as consultas (`$queryRaw` chamando as funções SQL, `findUnique`, `update`) nunca passaram pelo Prisma Client. As funções SQL em si **foram testadas** no PostgreSQL. Risco típico: conversões de tipo (`uuid`, `inet`, enum) em `$queryRaw`.
 - **Express, Helmet, Nodemailer/SMTP e Swagger UI** (como na Fase 4).
 - Carga, desempenho do Argon2 sob concorrência (ele usa memória: 19 MiB por verificação) e o tempo de resposta real entre conta existente e inexistente.

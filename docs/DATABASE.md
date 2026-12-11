@@ -116,7 +116,7 @@ Migração `20260102000000_auth`. Testada num PostgreSQL 16 real (`test/db/auth.
 
 A tabela `permissions` continua **vazia**: a autorização usa apenas os quatro papéis (RBAC por papel). Permissões finas só serão criadas se alguma fase futura exigir; nada foi inventado.
 
-`prisma validate`, `generate` e `migrate deploy` continuam **não executados** (ver "O que NÃO foi verificado" acima).
+`prisma validate`, `generate` e `migrate deploy` foram executados em 2026-12-11 (Prisma 7.10.1).
 
 ## Catálogo e progresso (Fase 6)
 
@@ -133,7 +133,7 @@ Migração `20260103000000_catalog`. Testada num PostgreSQL 16 real (`test/db/ca
 | `catalog_reorder_modules`, `catalog_reorder_lessons` | Reordenação exata (recusa lista faltando, repetida ou com item de outro pai) |
 | `progress_record` | Confere matrícula do usuário (ativa e dentro da validade) e aula publicada do curso, e grava o progresso, num único comando atômico |
 
-`prisma validate`, `generate` e `migrate deploy` continuam **não executados**.
+`prisma validate`, `generate` e `migrate deploy` foram executados em 2026-12-11 (Prisma 7.10.1).
 
 ## Avaliações (Fase 7)
 
@@ -151,7 +151,7 @@ Migração `20260104000000_exams`. Testada num PostgreSQL 16 real (`test/db/exam
 
 Todas as funções recebem o instante atual como parâmetro (o prazo é testável sem esperar). A regra dos 80% **não** está no banco: é conferida pela aplicação com a mesma função do progresso.
 
-`prisma validate`, `generate` e `migrate deploy` continuam **não executados**.
+`prisma validate`, `generate` e `migrate deploy` foram executados em 2026-12-11 (Prisma 7.10.1).
 
 ## Pedidos e pagamentos (Fase 8)
 
