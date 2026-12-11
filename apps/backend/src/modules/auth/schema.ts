@@ -27,7 +27,7 @@ export function emailError(email: string): string | null {
   return null;
 }
 
-const shape = (fields: Record<string, z.ZodTypeAny>) => z.object(fields);
+const shape = <T extends z.ZodRawShape>(fields: T) => z.object(fields);
 
 function typeErrors(error: z.ZodError): Record<string, string> {
   const errors: Record<string, string> = {};

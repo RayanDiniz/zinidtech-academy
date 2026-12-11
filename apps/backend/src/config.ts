@@ -16,15 +16,15 @@ export class ConfigError extends Error {
 
 /** Variáveis vazias no .env (`SMTP_USER=`) contam como ausentes. */
 const blankToUndefined = (v: unknown): unknown => (typeof v === 'string' && v.trim() === '' ? undefined : v);
-const opt = <T extends z.ZodTypeAny>(s: T) => z.preprocess(blankToUndefined, s.optional());
-const withDefault = <T extends z.ZodTypeAny>(s: T, d: z.input<T>) => z.preprocess(blankToUndefined, s.default(d));
+const opt = <T extends z.ZodType>(s: T) => z.preprocess(blankToUndefined, s.optional());
+const withDefault = <T extends z.ZodType>(s: T, d: z.input<T>) => z.preprocess(blankToUndefined, s.prefault(d));
 
 const bool = z.enum(['true', 'false']).transform((v) => v === 'true');
 
 const envSchema = z.object({
   NODE_ENV: withDefault(z.enum(['development', 'test', 'production']), 'development'),
   API_PORT: withDefault(z.coerce.number().int().min(1).max(65535), 3000),
-  DATABASE_URL: z.preprocess(blankToUndefined, z.string({ required_error: 'obrigatória' }).regex(/^postgres(ql)?:\/\//, 'deve começar com postgresql://')),
+  DATABASE_URL: z.preprocess(blankToUndefined, z.string({ error: (i) => (i.input === undefined ? 'obrigatória' : undefined) }).regex(/^postgres(ql)?:\/\//, 'deve começar com postgresql://')),
   ACADEMY_URL: withDefault(z.string().url(), 'https://cursos.zinidtech.com.br'),
   CORS_ALLOWED_ORIGINS: withDefault(z.string(), ''),
   TRUST_PROXY: withDefault(z.coerce.number().int().min(0).max(10), 0),
@@ -61,16 +61,16 @@ const envSchema = z.object({
   RATE_LIMIT_AUTH_MAX: withDefault(z.coerce.number().int().min(1), 10),
 
   // Autenticação (Fase 5). Segredos: gere valores aleatórios (ver .env.example).
-  JWT_ACCESS_SECRET: z.string({ required_error: 'obrigatória' }).min(32, 'deve ter ao menos 32 caracteres'),
-  JWT_REFRESH_SECRET: z.string({ required_error: 'obrigatória' }).min(32, 'deve ter ao menos 32 caracteres'),
+  JWT_ACCESS_SECRET: z.string({ error: (i) => (i.input === undefined ? 'obrigatória' : undefined) }).min(32, 'deve ter ao menos 32 caracteres'),
+  JWT_REFRESH_SECRET: z.string({ error: (i) => (i.input === undefined ? 'obrigatória' : undefined) }).min(32, 'deve ter ao menos 32 caracteres'),
   JWT_ACCESS_TTL: withDefault(z.string(), '15m'),
   JWT_REFRESH_TTL: withDefault(z.string(), '30d'),
   EMAIL_VERIFICATION_TTL: withDefault(z.string(), '24h'),
   PASSWORD_RESET_TTL: withDefault(z.string(), '30m'),
   AUTH_MAX_FAILED_LOGINS: withDefault(z.coerce.number().int().min(3).max(20), 5),
   AUTH_LOCK_MINUTES: withDefault(z.coerce.number().int().min(1).max(1440), 15),
-  CPF_ENCRYPTION_KEY: z.string({ required_error: 'obrigatória' }),
-  CPF_HASH_KEY: z.string({ required_error: 'obrigatória' }),
+  CPF_ENCRYPTION_KEY: z.string({ error: (i) => (i.input === undefined ? 'obrigatória' : undefined) }),
+  CPF_HASH_KEY: z.string({ error: (i) => (i.input === undefined ? 'obrigatória' : undefined) }),
   PRIVACY_POLICY_VERSION: opt(z.string().min(1).max(40)),
 });
 
