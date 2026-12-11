@@ -63,6 +63,8 @@ npm run backend:test                          # testes
 npm run backend:typecheck
 ```
 
+**Prisma 7:** o caminho do esquema e a URL do banco ficam em `apps/backend/prisma.config.ts` (a URL vem de `DATABASE_URL`); a API conecta pelo adaptador `@prisma/adapter-pg`. Fora de `apps/backend`, use `--config apps/backend/prisma.config.ts` (é o que os compose fazem).
+
 **Importante:** o CLI do Prisma (`prisma:validate`, `prisma:generate`, `db:migrate:deploy`) **não lê o `.env` da raiz**. Exporte `DATABASE_URL` no terminal (ou copie o `.env` para `apps/backend/.env`, que também é ignorado pelo Git). O `backend:dev` lê o `.env` da raiz normalmente.
 
 Pelo Docker (perfil `api`, migra e sobe a API): `npm run docker:api`.

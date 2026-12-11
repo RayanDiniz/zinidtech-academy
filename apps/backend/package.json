@@ -19,11 +19,9 @@
     "create-admin": "node --env-file-if-exists=../../.env scripts/create-admin.ts",
     "inter:webhook": "node --env-file-if-exists=../../.env scripts/register-inter-webhook.ts"
   },
-  "prisma": {
-    "schema": "prisma/schema.prisma"
-  },
   "dependencies": {
-    "@prisma/client": "^6.16.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "argon2": ">=0.41.1 <1.0.0",
     "express": "^5.1.0",
     "helmet": "^8.1.0",
@@ -36,7 +34,7 @@
     "@types/node": "^22.0.0",
     "@types/nodemailer": "^8.0.2",
     "@types/swagger-ui-express": "^4.1.8",
-    "prisma": "^6.16.0",
+    "prisma": "^7.10.1",
     "typescript": "^5.9.0"
   }
 }

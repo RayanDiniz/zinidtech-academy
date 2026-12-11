@@ -24,5 +24,8 @@
     "backend:test": "npm test -w @zinidtech/backend",
     "backend:typecheck": "npm run typecheck -w @zinidtech/backend",
     "deploy:test": "node --test deploy/headers-to-caddy.test.mjs"
+  },
+  "overrides": {
+    "effect": "3.22.6"
   }
 }

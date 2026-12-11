@@ -39,7 +39,7 @@ services:
       context: .
       dockerfile: apps/backend/Dockerfile
     container_name: zinidtech-academy-migrate
-    command: ["npx", "prisma", "migrate", "deploy", "--schema", "apps/backend/prisma/schema.prisma"]
+    command: ["npx", "prisma", "migrate", "deploy", "--config", "apps/backend/prisma.config.ts"]
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-zinidtech_academy}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-zinidtech_academy}?schema=public
     depends_on:

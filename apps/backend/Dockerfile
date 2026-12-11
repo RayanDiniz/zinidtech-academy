@@ -25,9 +25,11 @@ RUN if [ -f package-lock.json ]; then npm ci --workspace @zinidtech/backend --in
     else npm install --workspace @zinidtech/backend --include-workspace-root=false --include=dev; fi
 
 COPY apps/backend/prisma apps/backend/prisma
+COPY apps/backend/prisma.config.ts apps/backend/prisma.config.ts
 COPY apps/backend/src apps/backend/src
 COPY apps/backend/scripts apps/backend/scripts
-RUN npx prisma generate --schema apps/backend/prisma/schema.prisma
+# Prisma 7: o caminho do esquema e a URL do banco vêm do prisma.config.ts (a URL, da variável DATABASE_URL, só necessária em migrate).
+RUN npx prisma generate --config apps/backend/prisma.config.ts
 
 # Processo sem privilégios de administrador.
 USER node
