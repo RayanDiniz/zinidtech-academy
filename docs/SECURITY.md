@@ -29,7 +29,7 @@
 
 ## Riscos conhecidos e decisões em aberto
 
-1. **`package-lock.json` ausente** e **`npm audit` nunca rodado** (sem rede aqui). Os 21 alertas do Dependabot citados antes eram do repositório antigo (`zinidtech`); no novo repositório precisam ser reavaliados depois do `npm install`.
+1. **Alertas do `npm audit` (2026-12-11): 6 de severidade alta, nenhum corrigido.** `nodemailer` (versão 7.0.13; vários avisos de DoS e validação de destinatário; correção sugerida: 10.x), `zod` (3.25.76; consumo de memória em coleções enormes; correção sugerida: 4.6.7) e `prisma` com `@prisma/config`, `deepmerge-ts` e `effect` (correção sugerida: 7.x). Todas as correções são **troca de versão maior**, que pode quebrar o código e exige testes; não foram aplicadas sem autorização. O `package-lock.json` agora existe, então o resultado é reproduzível.
 2. **Refresh token no `localStorage`** do navegador: se houver XSS, ele pode ser roubado. É um risco aceito e documentado; a mitigação é a CSP restrita, o escape de todo texto exibido e a rotação com detecção de reuso. A alternativa (cookie `HttpOnly`) muda a arquitetura (CSRF, domínios) e não foi feita.
 3. **Limite de requisições em memória:** vale por instância. Com uma única instância (o plano atual) basta; com várias, precisa de um armazenamento compartilhado (por exemplo Redis).
 4. **Papel do banco:** a API usa o dono do banco. Um papel de execução com menos privilégios (sem permissão de alterar o esquema) seria melhor; só é recomendação.

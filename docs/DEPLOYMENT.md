@@ -16,8 +16,9 @@
 | Caddy (TLS, cabeçalhos, proxy reverso) | **Nunca rodou** |
 | Express, Prisma e Argon2 em execução real, envio por SMTP | **Nunca rodaram neste ambiente** |
 | Chamadas reais ao Mercado Pago | **Nunca feitas** |
-| `package-lock.json` | **Não existe**: gerar exige rede. Veja o passo 0 |
-| `npm audit` | Não foi possível rodar (sem rede) |
+| `package-lock.json` | **Gerado em 2026-12-11** num diretório limpo (`npm install`, 135 pacotes) e versionado |
+| `npm audit` | Rodado em 2026-12-11: 6 alertas altos, todos em dependências diretas ou do Prisma, cuja correção exige troca de versão maior (ver SECURITY.md). **Não corrigidos** |
+| `prisma generate` e `migrate` | **Não rodaram**: o download do motor do Prisma foi bloqueado pela rede deste ambiente |
 
 Por isso, o primeiro `docker compose build` provavelmente revelará algum ajuste. Trate a primeira subida como um teste, antes de colocar clientes.
 
@@ -29,9 +30,9 @@ Por isso, o primeiro `docker compose build` provavelmente revelará algum ajuste
 - Conta no Mercado Pago com a aplicação "ZinidTech Academy" (API de Orders), começando pelas credenciais de teste.
 - Um lugar fora do servidor para as cópias de backup (bucket, outro servidor, etc.).
 
-## Passo 0: gerar o `package-lock.json` (uma vez, na sua máquina)
+## Passo 0: `package-lock.json` e alertas de dependências
 
-O build de produção **exige** o `package-lock.json` (sem ele o `docker compose build` falha de propósito, para a versão das dependências não variar entre builds).
+O `package-lock.json` já está versionado. O build de produção **exige** o arquivo (sem ele o `docker compose build` falha de propósito). Ao mudar dependências, rode `npm install` e commite o lock de novo.
 
 ```bash
 npm install                 # na raiz do repositório, com rede
@@ -149,7 +150,7 @@ Voltar atrás: `git checkout <commit anterior>`, `build` e `up -d`. Migrações 
 
 ## Lista antes de abrir ao público
 
-- [ ] `package-lock.json` versionado e `npm audit` revisado.
+- [ ] `npm audit` revisado e a decisão sobre os alertas tomada (SECURITY.md).
 - [ ] Subida completa testada (`ps` tudo saudável, health ok, certificados válidos, cabeçalhos presentes).
 - [ ] SMTP real testado: cadastro, confirmação de e-mail e recuperação de senha chegam.
 - [ ] Administrador criado; senha forte guardada no cofre.
