@@ -1,6 +1,6 @@
 /**
  * Cadastra no Banco Inter a URL que recebe as notificações de Pix.
- * Uso: PUBLIC_URL=https://api.zinidtech.com.br npm run inter:webhook -w apps/backend
+ * Uso: PUBLIC_URL=https://cursos.zinidtech.com.br npm run inter:webhook -w apps/backend
  * Requer as variáveis INTER_* e a URL pública da API (https). NUNCA foi executado contra o Inter.
  */
 import { loadConfig } from '../src/config.ts';
@@ -13,7 +13,7 @@ if (config.inter === null) {
 }
 const publicUrl = process.env.PUBLIC_URL;
 if (publicUrl === undefined || !publicUrl.startsWith('https://')) {
-  process.stderr.write('Defina PUBLIC_URL com a URL pública https da API (ex.: https://api.zinidtech.com.br).\n');
+  process.stderr.write('Defina PUBLIC_URL com a URL pública https da API (ex.: https://cursos.zinidtech.com.br).\n');
   process.exit(1);
 }
 try {

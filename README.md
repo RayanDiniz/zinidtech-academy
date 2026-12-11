@@ -10,7 +10,7 @@ Este repositório é **só da Academy**. A estratégia, a documentação geral, 
 
 | Componente | Caminho | Domínio planejado |
 |---|---|---|
-| API REST e banco | `apps/backend` | api.zinidtech.com.br |
+| API REST e banco | `apps/backend` | cursos.zinidtech.com.br/api |
 | Aplicação do aluno e painel administrativo (`/admin`) | `apps/academy-web` | cursos.zinidtech.com.br |
 | Design tokens | `packages/ui` | n/a |
 

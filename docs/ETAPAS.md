@@ -49,6 +49,9 @@ Verificado, neste ambiente: suíte do backend com PostgreSQL real, 546 testes, 0
 
 Cobertura dos itens de teste pedidos para a fase (cadastro, login, permissões, matrículas, webhooks, expiração de acesso, progresso, avaliações, certificados, QR, revogação): vêm das suítes das etapas anteriores, sem teste novo nesta fase. **Responsividade** só foi vista em Chrome real, em tamanho de celular, nas telas do suporte; não há teste automatizado de responsividade.
 
+### Mudança de endereço da API (2026-12-11)
+A API passou de `api.zinidtech.com.br` para `cursos.zinidtech.com.br/api` (mesma origem da Academy), porque cada produto da ZinidTech terá a sua própria API e um subdomínio `api` pareceria uma API geral. Mudaram: Caddyfile (um domínio, `/api/*` vai para a API), compose de produção (sem `API_DOMAIN`), padrão de `API_URL` (mesma origem), webhook do Mercado Pago (`https://cursos.zinidtech.com.br/api/v1/webhooks/payments/mercado_pago`) e documentos. Os caminhos da API (`/api/v1/...`) não mudaram. O Caddyfile novo **não foi executado**.
+
 ## Próximas etapas (não iniciadas)
 - Cartão no Mercado Pago pelo formulário seguro dele (precisa de autorização).
 - Chatbot de perguntas frequentes, opcional (ver [`SUPPORT.md`](SUPPORT.md)).

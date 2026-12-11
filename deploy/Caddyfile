@@ -2,27 +2,30 @@
 	email {$ACME_EMAIL}
 }
 
-# Academy: arquivos estáticos; qualquer caminho que não seja arquivo cai no index.html (o aplicativo cuida das rotas).
+# Um único domínio: a Academy (arquivos estáticos) e a API no caminho /api.
+# A API fica numa rede interna e não publica porta no servidor.
 {$ACADEMY_DOMAIN} {
-	root * /srv/academy
 	encode zstd gzip
-	import /etc/caddy/headers.caddy
 	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
-	try_files {path} /index.html
-	file_server
-}
 
-# API: só encaminha. A API fica numa rede interna e não publica porta no servidor.
-{$API_DOMAIN} {
-	encode zstd gzip
-	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
-	# Limite de corpo de requisição (a API também limita); o webhook e o JSON da Academy são pequenos.
-	request_body {
-		max_size 1MB
+	# API: o caminho /api/v1/... é repassado como está (a API já responde nele). Nada de /api cai no index.html.
+	handle /api/* {
+		# Limite de corpo de requisição (a API também limita); o webhook e o JSON da Academy são pequenos.
+		request_body {
+			max_size 1MB
+		}
+		reverse_proxy api:3000 {
+			# Caddy já envia X-Forwarded-For com o IP real; a API confia em 1 proxy (TRUST_PROXY=1).
+			health_uri /api/v1/health
+			health_interval 30s
+		}
 	}
-	reverse_proxy api:3000 {
-		# Caddy já envia X-Forwarded-For com o IP real; a API confia em 1 proxy (TRUST_PROXY=1).
-		health_uri /api/v1/health
-		health_interval 30s
+
+	# Academy: qualquer caminho que não seja arquivo cai no index.html (o aplicativo cuida das rotas).
+	handle {
+		root * /srv/academy
+		import /etc/caddy/headers.caddy
+		try_files {path} /index.html
+		file_server
 	}
 }

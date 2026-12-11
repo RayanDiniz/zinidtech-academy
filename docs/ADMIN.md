@@ -8,7 +8,7 @@ Administração da plataforma de cursos. Disponível só para os papéis `ADMIN`
 
 As telas ficam **dentro de `apps/academy-web`**, no caminho `/admin/*`, e não num aplicativo separado. Motivos:
 
-- Nenhum documento do projeto prevê um domínio de administração (só `zinidtech.com.br`, `cursos.zinidtech.com.br` e `api.zinidtech.com.br`).
+- Nenhum documento do projeto prevê um domínio de administração (só `zinidtech.com.br` e `cursos.zinidtech.com.br`, este com a API em `/api`).
 - Reaproveita a sessão, o cliente da API, o roteador, o escape de HTML e a CSP da Academy, sem refatorar dois aplicativos.
 
 Trade-off: quem acessa `cursos.zinidtech.com.br` baixa também o código da administração (nenhum dado: sem papel de administrador, a API responde 403 e a tela mostra "sem permissão"). A proteção real está sempre na API; esconder a tela é só conveniência.

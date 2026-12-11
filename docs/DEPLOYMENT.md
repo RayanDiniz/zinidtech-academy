@@ -57,7 +57,8 @@ Faça com o usuário `root` apenas o necessário; depois use um usuário comum c
 | Registro | Nome | Destino |
 |---|---|---|
 | A (e AAAA, se houver IPv6) | `cursos` | IP do servidor |
-| A (e AAAA) | `api` | IP do servidor |
+
+Só um registro: a API fica no mesmo domínio, no caminho `/api` (não existe `api.zinidtech.com.br`).
 
 Configure também SPF, DKIM e DMARC conforme o provedor de e-mail. O certificado TLS é emitido pelo Caddy sozinho (Let's Encrypt) quando o DNS já aponta para o servidor e as portas 80 e 443 estão abertas.
 
@@ -97,7 +98,7 @@ docker compose -f deploy/docker-compose.prod.yml --env-file .env logs --tail=100
 
 A ordem é: banco saudável, depois `migrate` (aplica as migrações e termina), depois a API, depois o proxy. Se a API recusar subir, o log diz qual variável está errada.
 
-Verificações: `https://api.zinidtech.com.br/api/v1/health` responde; `https://cursos.zinidtech.com.br` abre; `curl -sI https://cursos.zinidtech.com.br` mostra `Strict-Transport-Security` e `Content-Security-Policy`.
+Verificações: `https://cursos.zinidtech.com.br/api/v1/health` responde; `https://cursos.zinidtech.com.br` abre; `curl -sI https://cursos.zinidtech.com.br` mostra `Strict-Transport-Security` e `Content-Security-Policy`.
 
 ## Passo 5: primeiro administrador
 
@@ -128,11 +129,11 @@ crontab -e
 - `backup.sh` confere o dump com `pg_restore --list` e **falha de forma visível** se o dump sair vazio, ilegível ou se o envio para fora falhar. Mantém os últimos `RETENTION_DAYS` dias (padrão 14) no servidor. A rotação de cópias no destino externo é com você.
 - `maintenance.sql` apaga tokens de e-mail/senha usados ou vencidos há mais de 30 dias e sessões vencidas ou revogadas há mais de 30 dias. **Não toca** na auditoria nem em pedidos.
 - **Teste de restauração** (todo mês e depois de mudanças grandes): decifre um backup e rode `deploy/restore-test.sh arquivo.dump`. O script usa os clientes `psql`/`pg_restore` do servidor ou do seu computador (instale `postgresql-client`) apontando para um PostgreSQL de teste via `PGHOST`, `PGUSER`, `PGPASSWORD`. **Nunca aponte para o banco de produção**; o script cria e apaga um banco próprio. Um backup que nunca foi restaurado não é backup.
-- Monitoramento mínimo: um serviço externo de verificação (ex.: UptimeRobot) em `https://api.zinidtech.com.br/api/v1/health`, e olhar o `df -h` e o log de backup de vez em quando. Alertas mais completos são decisão futura.
+- Monitoramento mínimo: um serviço externo de verificação (ex.: UptimeRobot) em `https://cursos.zinidtech.com.br/api/v1/health`, e olhar o `df -h` e o log de backup de vez em quando. Alertas mais completos são decisão futura.
 
 ## Passo 7: Mercado Pago
 
-1. No painel do Mercado Pago (aplicação "ZinidTech Academy", API de Orders), em Webhooks, cadastre a URL `https://api.zinidtech.com.br/api/v1/webhooks/payments/mercado_pago` com o tópico "Orders".
+1. No painel do Mercado Pago (aplicação "ZinidTech Academy", API de Orders), em Webhooks, cadastre a URL `https://cursos.zinidtech.com.br/api/v1/webhooks/payments/mercado_pago` com o tópico "Orders".
 2. Copie o segredo do webhook **você mesmo** para `MERCADOPAGO_WEBHOOK_SECRET` no `.env` do servidor e reinicie a API (`up -d api`).
 3. Faça uma compra de teste ponta a ponta antes de usar credenciais de produção (PAYMENTS.md, seção "Validação com credenciais de teste do Mercado Pago").
 4. Só PIX está implementado. Cartão e boleto **não** estão disponíveis.
@@ -173,7 +174,7 @@ Voltar atrás: `git checkout <commit anterior>`, `build` e `up -d`. Migrações 
 |---|---|
 | `docker-compose.prod.yml` | Banco (sem porta publicada), migração, API (limite de 1 GB de memória), proxy; rede interna; rotação de logs |
 | `Dockerfile.proxy` | Gera o site estático e o configura no Caddy |
-| `Caddyfile` | TLS automático, HSTS, cabeçalhos da Academy, `reverse_proxy` da API, limite de corpo de 1 MB |
+| `Caddyfile` | TLS automático, HSTS, cabeçalhos da Academy, `/api/*` encaminhado à API, o resto servido como site, limite de corpo de 1 MB |
 | `headers-to-caddy.mjs` | Converte os cabeçalhos gerados no build (`_headers`) para o formato do Caddy |
 | `backup.sh`, `restore-test.sh`, `maintenance.sql` | Backup, teste de restauração, limpeza |
 | `env.production.example` | Modelo do `.env` de produção (sem segredos) |
@@ -184,7 +185,7 @@ Voltar atrás: `git checkout <commit anterior>`, `build` e `up -d`. Migrações 
 
 ### Arquitetura no servidor
 
-- Um proxy reverso na frente (por exemplo Caddy ou Nginx, com certificado TLS automático) encaminha cada domínio ao container certo: `cursos.` e `api.` para a Academy, o domínio principal para o site institucional.
+- Um proxy reverso na frente (por exemplo Caddy ou Nginx, com certificado TLS automático) encaminha cada domínio ao container certo: `cursos.` (site e `/api`) para a Academy, o domínio principal para o site institucional.
 - **Um banco PostgreSQL por sistema** (já decidido: a Academy e o institucional não compartilham banco, usuário nem segredos). Pode ser uma instância de PostgreSQL com bancos e usuários separados, ou uma instância por sistema (mais isolamento, mais memória).
 - Os bancos **não** expõem porta para a internet; só os containers da rede interna falam com eles.
 - Segredos (tokens, chaves de CPF, JWT, Mercado Pago) em variáveis de ambiente no servidor, fora do repositório.

@@ -72,14 +72,14 @@ services:
       dockerfile: deploy/Dockerfile.proxy
       args:
         ACADEMY_URL: https://${ACADEMY_DOMAIN:?defina ACADEMY_DOMAIN no .env}
-        API_URL: https://${API_DOMAIN:?defina API_DOMAIN no .env}
+        # A API fica na mesma origem da Academy (caminho /api).
+        API_URL: https://${ACADEMY_DOMAIN}
         CORPORATE_URL: ${CORPORATE_URL:-https://zinidtech.com.br}
         ALLOW_INDEXING: ${ALLOW_INDEXING:-}
     restart: unless-stopped
     logging: *logging
     environment:
       ACADEMY_DOMAIN: ${ACADEMY_DOMAIN}
-      API_DOMAIN: ${API_DOMAIN}
       ACME_EMAIL: ${ACME_EMAIL:?defina ACME_EMAIL no .env (aviso de vencimento de certificado)}
     ports:
       - "80:80"

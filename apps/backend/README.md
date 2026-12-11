@@ -1,6 +1,6 @@
 # apps/backend
 
-API REST **só da Academy** (`api.zinidtech.com.br`, domínio planejado). O site institucional da ZinidTech tem API e banco próprios, em outro repositório.
+API REST **só da Academy** (`cursos.zinidtech.com.br/api`, no mesmo domínio da Academy; planejado). O site institucional da ZinidTech tem API e banco próprios, em outro repositório.
 
 **Estado:** base da API, banco de dados, autenticação e usuários, cursos, módulos, aulas e progresso, **avaliações**. Implementados: configuração, formato de resposta e erros, CORS, limites de requisições, paginação, OpenAPI/Swagger, saúde, cadastro, confirmação de e-mail, login, refresh com rotação, logout, recuperação e troca de senha, perfil, histórico de sessões, RBAC, administração de usuários, vitrine de cursos, administração do catálogo e progresso do aluno com a regra dos 80%, avaliações com correção no servidor, pedidos, webhooks, reembolso total e matrículas (adaptador do Mercado Pago só PIX, **nunca executado contra o Mercado Pago**; o do Inter está sem uso; sem as variáveis `MERCADOPAGO_*`, pagar responde 503). certificados com PDF, QR Code, validação pública e revogação, painel administrativo (números, relatório, auditoria) e suporte ao aluno (pedidos com conversa). **Não existem ainda:** chatbot, e-mail ao aluno quando a equipe responde, boleto, cartão, envio de arquivos e vídeo.
 

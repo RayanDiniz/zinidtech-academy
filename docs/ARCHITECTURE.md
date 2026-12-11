@@ -9,7 +9,7 @@ Duas partes, com um banco:
         (academy-web)
               |  HTTPS / JSON
               v
-   api.zinidtech.com.br  (backend)
+   cursos.zinidtech.com.br/api  (backend)
               |
      PostgreSQL (Prisma)
               |
@@ -34,7 +34,7 @@ A Academy é a submarca educacional da ZinidTech: usa o símbolo e as cores da m
 | Domínio | Uso |
 |---|---|
 | cursos.zinidtech.com.br | Academy (inclui `/validar/CODIGO`) |
-| api.zinidtech.com.br | API da Academy, com CORS restrito à origem da Academy |
+| cursos.zinidtech.com.br/api | API da Academy, no mesmo domínio (mesma origem). Não há `api.zinidtech.com.br`: cada produto da ZinidTech terá a sua própria API, e um subdomínio `api` pareceria uma API geral da empresa |
 
 DNS, SSL e hospedagem em [`DEPLOYMENT.md`](DEPLOYMENT.md). As URLs vêm de variáveis de ambiente.
 

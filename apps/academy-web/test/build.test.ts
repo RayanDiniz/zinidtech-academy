@@ -12,8 +12,9 @@ const cfg: AcademyConfig = { academyUrl: 'https://cursos.exemplo.test', siteUrl:
 describe('configuração', () => {
   it('padrões de produção; indexa só no domínio de produção', () => {
     const c = configFromEnv({});
-    assert.deepEqual(c, { academyUrl: 'https://cursos.zinidtech.com.br', siteUrl: 'https://zinidtech.com.br', apiUrl: 'https://api.zinidtech.com.br', allowIndexing: true });
+    assert.deepEqual(c, { academyUrl: 'https://cursos.zinidtech.com.br', siteUrl: 'https://zinidtech.com.br', apiUrl: 'https://cursos.zinidtech.com.br', allowIndexing: true });
     assert.equal(configFromEnv({ ACADEMY_URL: 'https://teste.exemplo.test' }).allowIndexing, false);
+    assert.equal(configFromEnv({ ACADEMY_URL: 'https://teste.exemplo.test' }).apiUrl, 'https://teste.exemplo.test', 'sem API_URL a API fica na mesma origem');
     assert.equal(configFromEnv({ ACADEMY_URL: 'https://teste.exemplo.test', ALLOW_INDEXING: 'true' }).allowIndexing, true);
   });
   it('recusa URL inválida e flag inválida; normaliza barra final', () => {
