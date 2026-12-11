@@ -60,7 +60,8 @@ describe('index.html', () => {
   });
   it('rodapé tem o aviso de curso livre e links para o site', () => {
     assert.match(page, /Não equivalem a diploma/);
-    assert.match(page, /https:\/\/exemplo\.test\/privacidade\//);
+    assert.match(page, /<a href="\/privacidade">Política de privacidade<\/a>/);
+    assert.match(page, /<a href="https:\/\/exemplo\.test">ZinidTech<\/a>/);
   });
   it('rodapé leva ao Suporte da própria Academy, não ao formulário de contato do site institucional', () => {
     assert.match(page, /<a href="\/painel\/suporte">Suporte<\/a>/);

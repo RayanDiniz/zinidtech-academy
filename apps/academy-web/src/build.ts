@@ -69,7 +69,7 @@ export function indexHtml(cfg: AcademyConfig, cssVersion: string): string {
 <main id="main" tabindex="-1"><noscript><div class="noscript"><h1>Ative o JavaScript</h1><p>A ZinidTech Academy precisa de JavaScript para funcionar. Ative-o no navegador e recarregue a página.</p></div></noscript></main>
 <footer class="site-footer"><div class="container">
 <p>ZinidTech Academy: cursos livres de capacitação profissional. Não equivalem a diploma de curso técnico ou de graduação reconhecido pelo MEC.</p>
-<p><a href="${escapeHtml(cfg.siteUrl)}">ZinidTech</a> · <a href="${escapeHtml(cfg.siteUrl)}/privacidade/">Política de privacidade</a> · <a href="/painel/suporte">Suporte</a></p>
+<p><a href="${escapeHtml(cfg.siteUrl)}">ZinidTech</a> · <a href="/privacidade">Política de privacidade</a> · <a href="/painel/suporte">Suporte</a></p>
 </div></footer>
 <script src="/config.js"></script>
 <script type="module" src="/assets/js/app.js"></script>

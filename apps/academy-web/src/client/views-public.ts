@@ -1,6 +1,7 @@
 import type { SessionUser } from './api.ts';
 import { dateBR, duration, hours, label, LEVELS, LESSON_TYPES, plural } from './format.ts';
-import { html, type Html } from './html.ts';
+import { html, raw, type Html } from './html.ts';
+import { POLICY_HTML } from './policy-content.ts';
 import { enc } from './router.ts';
 import { alert, empty, field, formError, pager, priceBlock, qs, thumb } from './ui.ts';
 
@@ -127,7 +128,7 @@ export function register(d: { next: string }): Html {
     ${field({ name: 'email', label: 'E-mail', type: 'email', autocomplete: 'email', required: true })}
     ${field({ name: 'cpf', label: 'CPF', autocomplete: 'off', inputmode: 'numeric', required: true, hint: 'Usado para identificar o titular do certificado e evitar contas duplicadas. Nunca aparece na validação pública.', maxlength: 14 })}
     ${field({ name: 'password', label: 'Senha', type: 'password', autocomplete: 'new-password', required: true, minlength: 10, hint: 'No mínimo 10 caracteres, não só números e sem senhas comuns.' })}
-    <div class="field check"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err"><label for="f-consent">Li e aceito a política de privacidade da ZinidTech.</label>
+    <div class="field check"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err"><label for="f-consent">Li e aceito a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a> da ZinidTech.</label>
       <p class="field-error" id="f-consent-err" data-error-for="consent" role="alert"></p></div>
     ${formError}
     <button class="btn btn-primary" type="submit">Criar conta</button>
@@ -169,6 +170,9 @@ export function validate(d: { code: string | null; result: any | null; notFound:
   }
   return html`<div class="container narrow section"><h1>Validar certificado</h1><p class="muted">Digite o código impresso no certificado ou leia o QR Code. A validação é pública e não mostra CPF nem e-mail.</p>${form}${result}</div>`;
 }
+
+/** Texto vindo de docs/POLITICA-PRIVACIDADE.md (gerado por scripts/gen-policy.ts); HTML produzido pelo próprio código, com escape. */
+export const privacyPolicy = (): Html => html`<div class="container narrow section policy"><h1>Política de Privacidade da ZinidTech Academy</h1>${raw(POLICY_HTML)}</div>`;
 
 export const notFound = (): Html => html`<div class="container narrow section"><h1>Página não encontrada</h1><p class="muted">O endereço não existe ou mudou.</p><p><a class="btn btn-primary" href="/cursos">Ver cursos</a></p></div>`;
 

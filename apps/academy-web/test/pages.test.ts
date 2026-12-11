@@ -96,6 +96,7 @@ describe('páginas: renderização com respostas reais da API', () => {
     ['course', () => ({ course: D('course'), enrolled: false })],
     ['login', () => null],
     ['register', () => null],
+    ['privacy', () => null],
     ['forgot', () => null],
     ['reset', () => null, {}, { token: 'TOKEN' }],
     ['validate', () => null],

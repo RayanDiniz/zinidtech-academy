@@ -19,6 +19,7 @@ A stack planejada na Fase 1 era React, Vite, Tailwind, React Router, Axios e Tan
 | `/cursos` | Catálogo com busca, categoria, nível, ordenação e paginação | público |
 | `/cursos/:slug` | Detalhe, programa, preço, comprar/matricular | público |
 | `/entrar`, `/cadastrar`, `/esqueci-senha`, `/redefinir-senha?token=`, `/confirmar-email?token=` | Conta | público (login e cadastro só sem sessão) |
+| `/privacidade` | Política de privacidade (texto de `docs/POLITICA-PRIVACIDADE.md`, gerado por `npm run gen:policy -w apps/academy-web`) | público |
 | `/validar` e `/validar/:codigo` | Validação pública de certificado | público |
 | `/painel` | Meus cursos e progresso | aluno |
 | `/painel/cursos/:slug` | Módulos e aulas, retomada | aluno matriculado |

@@ -11,6 +11,7 @@
     "build": "node --env-file-if-exists=../../.env src/build-cli.ts",
     "serve": "node scripts/serve.ts",
     "test": "node --test \"test/**/*.test.ts\"",
+    "gen:policy": "node scripts/gen-policy.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {

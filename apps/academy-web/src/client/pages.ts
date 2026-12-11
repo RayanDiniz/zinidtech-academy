@@ -32,6 +32,7 @@ const PUBLIC_AND_STUDENT_PAGES: readonly Page[] = [
     load: async (api) => ({ courses: (await api.get('/courses', { auth: 'none', query: { pageSize: 6 } })).data }),
     render: (d) => pub.home(d),
   },
+  { name: 'privacy', pattern: '/privacidade', auth: false, title: () => 'Política de privacidade', load: none, render: () => pub.privacyPolicy() },
   {
     name: 'catalog', pattern: '/cursos', auth: false, title: () => 'Cursos',
     load: async (api, m) => {

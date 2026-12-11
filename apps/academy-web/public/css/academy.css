@@ -243,3 +243,9 @@ select { font: inherit; }
 .support-msg { border: 1px solid var(--zt-color-border, #cbd5e1); border-radius: 0.5rem; padding: 0.75rem 1rem; max-width: 46rem; }
 .support-msg p { margin: 0 0 0.25rem; }
 .support-msg.from-staff { background: #f1f5f9; }
+
+/* Política de privacidade */
+.policy { max-width: 52rem; }
+.policy h2 { margin-top: 2rem; }
+.policy ul, .policy ol { padding-left: 1.25rem; }
+.policy .table-wrap { margin: 1rem 0; }

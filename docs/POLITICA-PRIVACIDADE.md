@@ -2,7 +2,7 @@
 
 Versão: 1.0 · Vigência: 11 de dezembro de 2026
 
-> Texto revisado pelo titular da empresa (Google Doc de 11/12/2026) e guardado aqui como fonte. **Ainda não está publicado no site.** As pendências antes de publicar estão em [PENDENCIAS-LEGAIS.md](PENDENCIAS-LEGAIS.md).
+> Texto revisado pelo titular da empresa (Google Doc de 11/12/2026), fonte da página `/privacidade` da Academy (não é publicado fora da implantação). As pendências antes de publicar estão em [PENDENCIAS-LEGAIS.md](PENDENCIAS-LEGAIS.md).
 
 ## 1. Quem somos
 

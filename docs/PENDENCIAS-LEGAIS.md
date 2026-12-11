@@ -25,9 +25,14 @@ Texto em [POLITICA-PRIVACIDADE.md](POLITICA-PRIVACIDADE.md) (versão 1.0, 11/12/
 | Seção 5: "único instrutor" | Verdadeiro hoje; se houver outros instrutores, atualizar. |
 | Seção 12: "registra a versão que você aceitou" | O cadastro só grava versão se `PRIVACY_POLICY_VERSION` estiver definida (hoje vazia); definir como `1.0`. |
 
-## C. Para publicar no site (precisa de autorização)
+## C. Página no site (feita em 11/12/2026)
 
-- Definir `PRIVACY_POLICY_VERSION=1.0` na configuração.
-- Criar a página da política no academy-web e linkar no cadastro e no rodapé.
+- A página `/privacidade` existe no site da Academy (versão 1.0), linkada no rodapé e no aceite do cadastro. O texto vem deste repositório: edite `POLITICA-PRIVACIDADE.md` e rode `npm run gen:policy -w apps/academy-web` (um teste falha se o conteúdo gerado ficar desatualizado).
+- `PRIVACY_POLICY_VERSION=1.0` está nos exemplos `.env.example` e `deploy/env.production.example`. No servidor, a variável precisa ser definida no `.env` real, com o mesmo valor do topo da política.
+- **Nada está no ar:** a página só aparece quando a Academy for implantada. Antes disso, resolver os itens de A e B (principalmente Termos de Uso, e-mail de privacidade e a seção 10, de menores).
+- Ao mudar a política, atualizar a versão no `.md` e a variável no servidor.
+
+## D. Ainda a decidir (precisa de autorização)
+
 - Decidir a seção 10 (menores) e ajustar o cadastro conforme a decisão.
 - Decidir se ajusto a limpeza de dados (sessões 6 meses, auditoria 1 ano) para bater com a tabela da seção 6.
