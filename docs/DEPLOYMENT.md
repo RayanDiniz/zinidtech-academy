@@ -18,7 +18,7 @@
 | Chamadas reais ao Mercado Pago | **Nunca feitas** |
 | `package-lock.json` | **Gerado em 2026-12-11** num diretório limpo (`npm install`, 135 pacotes) e versionado |
 | `npm audit` | Rodado em 2026-12-11: 6 alertas altos, todos em dependências diretas ou do Prisma, cuja correção exige troca de versão maior (ver SECURITY.md). **Não corrigidos** |
-| Prisma (`validate`, `generate`, `migrate deploy`), Argon2, Express reais | **Rodaram em 2026-12-11** contra PostgreSQL 16 local: esquema válido, as 17 migrações aplicadas, `create-admin.ts` criou um SUPER_ADMIN com senha Argon2id, a API subiu e `/health` e login (certo e errado) responderam como esperado. Diferença conhecida: as 40 chaves estrangeiras das migrações usam `ON UPDATE NO ACTION` e o Prisma assume `ON UPDATE CASCADE`; sem efeito prático, pois os ids nunca mudam |
+| Prisma (`validate`, `generate`, `migrate deploy`), Argon2, Express reais | **Rodaram em 2026-12-11** contra PostgreSQL 16 local: esquema válido, as 8 migrações aplicadas, `create-admin.ts` criou um SUPER_ADMIN com senha Argon2id, a API subiu e `/health` e login (certo e errado) responderam como esperado. Diferença conhecida: as 40 chaves estrangeiras das migrações usam `ON UPDATE NO ACTION` e o Prisma assume `ON UPDATE CASCADE`; sem efeito prático, pois os ids nunca mudam |
 
 Por isso, o primeiro `docker compose build` provavelmente revelará algum ajuste. Trate a primeira subida como um teste, antes de colocar clientes.
 
