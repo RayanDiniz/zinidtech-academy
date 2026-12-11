@@ -29,7 +29,7 @@ describe('camada Express', { skip }, () => {
     h = harness({ config: { rateLimit: { windowMs: 60_000, globalMax: 1000, supportMax: 1000, loginMax: 1000, authMax: 1000 } } });
     const app = (createApp as NonNullable<typeof createApp>)({ core: h.core, config, openapi: h.openapi, log: silentLogger });
     await new Promise<void>((resolve) => {
-      server = app.listen(0, '127.0.0.1', resolve);
+      server = app.listen(0, '127.0.0.1', () => resolve());
     });
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   });
